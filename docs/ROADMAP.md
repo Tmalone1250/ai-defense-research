@@ -1,10 +1,10 @@
 # Research roadmap — proposed
 
-## Next session: Alchemy Guild Campus migration
+## Alchemy Guild Campus migration — in progress
 
-Source: [LAB-001 Packet Tracer v0.3.0 checkpoint](https://github.com/Tmalone1250/network_plus/blob/main/labs/LAB-001-Alchemy-Guild-Campus/README.md). The documented fictional campus has two cores and three building multilayer switches, six routed transit links in OSPF area 0, five loopbacks, and five HQ department /24 SVIs. The checkpoint reports six FULL adjacency observations, route learning and controlled Tech uplink failover; complete post-restoration ECMP evidence, finished Admin/Tech VLANs, endpoint validation, wireless and security enforcement are outstanding. No GNS3 implementation is claimed.
+Source: [LAB-001 Packet Tracer v0.3.0 checkpoint](https://github.com/Tmalone1250/network_plus/blob/main/labs/LAB-001-Alchemy-Guild-Campus/README.md). The documented fictional campus has two cores and three building multilayer switches, six routed transit links in OSPF area 0, five loopbacks, and five HQ department /24 SVIs. The checkpoint reports six FULL adjacency observations, route learning and controlled Tech uplink failover; complete post-restoration ECMP evidence, finished Admin/Tech VLANs, endpoint validation, wireless and security enforcement are outstanding. That description refers to the historical Packet Tracer checkpoint. As of 2026-12-26, the GNS3 routed backbone has been implemented with FRRouting 10.3 Docker nodes; see the repository status for provisional validation. All GNS3 artifacts and research evidence belong exclusively in `ai-defense-research`; `network_plus` remains dedicated to Packet Tracer labs.
 
-- Recreate topology in GNS3 with legally obtained device images; inventory the exact images, versions and mapping from original devices. Do not assume a Packet Tracer project imports directly.
+- Record the recreated GNS3 topology, exact appliance image identifier/version and mapping from original devices. Do not assume a Packet Tracer project imports directly. The FRRouting version is confirmed; the exact Docker image tag/digest still needs recording.
 - Validate isolated management and data-plane networks, resource budget, routing adjacencies, route learning and failover; capture reproducible evidence. Preserve and compare the Packet Tracer baseline.
 - Establish read-only telemetry gateway with fixture inputs first. Use synthetic or sanitized data for cloud API calls.
 - Keep the Pi orchestration host outside the simulated exercise network; no routes or tool access to personal, employer or public networks.
