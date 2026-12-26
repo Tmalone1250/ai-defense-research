@@ -2,13 +2,18 @@
 
 Independent research into resource-efficient, evidence-grounded and policy-bounded AI agents for network operations and security. All work is restricted to fictional, owned or explicitly authorized isolated laboratory environments.
 
-## Research status — 2026-12-25
+## Research status — 2026-12-26
 
 - **LAB-DAI-000 — orchestration baseline:** completed as a functional smoke test. A Raspberry Pi 4 (2 GB RAM, Debian 12 ARM64) runs n8n in Docker Compose with persistent SQLite storage. The editor is bound to loopback and accessed from an Ubuntu workstation through an SSH local port forward over a private overlay network.
 - Gemini API connectivity and basic chat inference were demonstrated; two user-supplied SOC triage outputs were reviewed. No live network monitoring, tool-calling, automated remediation or multi-agent coordination has been validated.
-- **GNS3 migration:** planned for 2026-12-26 (not completed). The fictional Alchemy Guild campus is the intended experimental network.
+- **GNS3 migration:** routed backbone implemented in GNS3 using FRRouting 10.3 Docker nodes; operator console evidence shows five routers, six FULL OSPF adjacencies, five loopbacks, ECMP, and a successful Tech uplink failure/recovery exercise. Initial two-node restart persistence verified. Full-project restart evidence, complete core-outage verification, departmental networks and telemetry integration remain pending.
 - **System-prompt experiment:** proposed. Compare role-specific prompts against the existing baseline on identical synthetic cases.
 - **Cyber wargames:** future, strictly isolated simulations with synthetic or explicitly authorized data and no access to external targets.
+
+## Repository boundaries
+
+- `network_plus`: Packet Tracer certification/practice labs only; preserve the original campus baseline there.
+- `ai-defense-research` (this repository): all GNS3 research labs, topology and configuration exports, validation evidence, experiment fixtures and agent research. Reference the Packet Tracer source as historical context rather than duplicating or updating GNS3 artifacts in the Packet Tracer repository.
 
 ## Documentation
 
