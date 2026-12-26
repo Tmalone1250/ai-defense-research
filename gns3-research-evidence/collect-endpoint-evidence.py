@@ -28,7 +28,8 @@ REMOTE = {
     "Tech": "10.4.4.4",
 }
 COUNT = 5
-PROMPT = r"(?m)^[^\r\n>]+>[ \t]*$"
+# VPCS Telnet prompts may follow a bare CR, not LF, and have no final newline.
+PROMPT = r"(?:^|[\r\n])[A-Za-z0-9_.-]+(?:\[\d+\])?>[ \t]*"
 
 
 def discover(project):
@@ -64,12 +65,18 @@ def tests_for(name):
             yield "remote-loopback", router, ip
 
 
+def normalized(output):
+    return output.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def replies(output, ip):
+    output = normalized(output)
     pattern = rf"(?im)^\s*\d+ bytes from {re.escape(ip)}\s+icmp_seq=(\d+)\b"
     return len(set(re.findall(pattern, output)))
 
 
 def config_matches(output, ip, gateway):
+    output = normalized(output)
     return bool(
         re.search(rf"(?im)^\s*IP/MASK\s*:\s*{re.escape(ip)}/24\b", output)
         and re.search(rf"(?im)^\s*GATEWAY\s*:\s*{re.escape(gateway)}\s*$", output)
@@ -91,6 +98,7 @@ def collect(nodes, out):
     for name, (department, ip, gateway) in ENDPOINTS.items():
         tests = list(tests_for(name))
         child = None
+        stage = "connect / initial prompt"
         i = 0
         print(f"Collecting {name} ({department})...", flush=True)
         with (out / f"{name}-{department}.txt").open("w", encoding="utf-8") as log:
@@ -105,9 +113,11 @@ def collect(nodes, out):
                 except pexpect.TIMEOUT:
                     child.sendline("")
                     child.expect(PROMPT, timeout=10)
+                stage = "show ip"
                 if not config_matches(command(child, "show ip", log), ip, gateway):
                     raise ValueError("Unexpected or unrecognized show ip; inspect transcript.")
                 for kind, dest, dest_ip in tests:
+                    stage = f"ping {dest_ip}"
                     output = command(child, f"ping {dest_ip} -c {COUNT}", log)
                     received = replies(output, dest_ip)
                     status = "PASS" if received == COUNT else "FAIL"
@@ -115,7 +125,7 @@ def collect(nodes, out):
                     i += 1
                     print(f"  {dest_ip}: {received}/{COUNT} {status}", flush=True)
             except (pexpect.TIMEOUT, pexpect.EOF, pexpect.ExceptionPexpect, ValueError, OSError) as exc:
-                detail = f"{type(exc).__name__}: console or configuration validation failed"
+                detail = f"{type(exc).__name__} during {stage}"
                 if isinstance(exc, ValueError):
                     detail = str(exc)
                 log.write(f"\nERROR: {detail}\n")
