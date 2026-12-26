@@ -1,0 +1,14 @@
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.0.1.2/30
+                                        fe80::42:e9ff:feef:1400/64
+eth1            up      default         10.0.1.6/30
+                                        fe80::42:e9ff:feef:1401/64
+eth2            up      default         fe80::42:e9ff:feef:1402/64
+eth3            up      default         fe80::42:e9ff:feef:1403/64
+eth4            up      default         fe80::42:e9ff:feef:1404/64
+eth5            up      default         fe80::42:e9ff:feef:1405/64
+eth6            up      default         fe80::42:e9ff:feef:1406/64
+eth7            up      default         fe80::42:e9ff:feef:1407/64
+lo              up      default         10.5.5.5/32
+
