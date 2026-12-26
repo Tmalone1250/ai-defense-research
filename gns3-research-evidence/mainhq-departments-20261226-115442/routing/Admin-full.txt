@@ -1,0 +1,37 @@
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+O>* 10.0.1.0/30 [110/20] via 10.0.2.1, eth0, weight 1, 01:18:54
+O>* 10.0.1.4/30 [110/20] via 10.0.2.5, eth1, weight 1, 01:18:49
+O   10.0.2.0/30 [110/10] is directly connected, eth0, weight 1, 01:19:36
+C>* 10.0.2.0/30 is directly connected, eth0, weight 1, 01:19:36
+L>* 10.0.2.2/32 is directly connected, eth0, weight 1, 01:19:36
+O   10.0.2.4/30 [110/10] is directly connected, eth1, weight 1, 01:19:36
+C>* 10.0.2.4/30 is directly connected, eth1, weight 1, 01:19:36
+L>* 10.0.2.6/32 is directly connected, eth1, weight 1, 01:19:36
+O>* 10.0.3.0/30 [110/20] via 10.0.2.1, eth0, weight 1, 01:18:54
+O>* 10.0.3.4/30 [110/20] via 10.0.2.5, eth1, weight 1, 01:18:49
+O>* 10.1.1.1/32 [110/10] via 10.0.2.1, eth0, weight 1, 01:18:54
+O>* 10.2.2.2/32 [110/10] via 10.0.2.5, eth1, weight 1, 01:18:49
+O   10.3.3.3/32 [110/0] is directly connected, lo, weight 1, 01:19:36
+L * 10.3.3.3/32 is directly connected, lo, weight 1, 01:19:36
+C>* 10.3.3.3/32 is directly connected, lo, weight 1, 01:19:36
+O>* 10.4.4.4/32 [110/20] via 10.0.2.1, eth0, weight 1, 01:18:47
+  *                      via 10.0.2.5, eth1, weight 1, 01:18:47
+O>* 10.5.5.5/32 [110/20] via 10.0.2.1, eth0, weight 1, 01:18:44
+  *                      via 10.0.2.5, eth1, weight 1, 01:18:44
+O>* 192.168.10.0/24 [110/30] via 10.0.2.1, eth0, weight 1, 00:24:22
+  *                          via 10.0.2.5, eth1, weight 1, 00:24:22
+O>* 192.168.20.0/24 [110/30] via 10.0.2.1, eth0, weight 1, 00:24:17
+  *                          via 10.0.2.5, eth1, weight 1, 00:24:17
+O>* 192.168.30.0/24 [110/30] via 10.0.2.1, eth0, weight 1, 00:24:17
+  *                          via 10.0.2.5, eth1, weight 1, 00:24:17
+O>* 192.168.40.0/24 [110/30] via 10.0.2.1, eth0, weight 1, 00:24:17
+  *                          via 10.0.2.5, eth1, weight 1, 00:24:17
+O>* 192.168.50.0/24 [110/30] via 10.0.2.1, eth0, weight 1, 00:24:17
+  *                          via 10.0.2.5, eth1, weight 1, 00:24:17

@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-BASE="/mnt/toshiba/TM-Net-Eng/gns3-research-evidence"
+BASE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 PROJECT="361faef2-c723-4e5d-926b-b1f211ad9c9e"
 PHASE="${1:-baseline}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
