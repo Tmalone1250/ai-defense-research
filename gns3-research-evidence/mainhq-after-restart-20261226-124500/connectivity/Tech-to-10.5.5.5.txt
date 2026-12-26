@@ -1,0 +1,10 @@
+PING 10.5.5.5 (10.5.5.5) 56(84) bytes of data.
+64 bytes from 10.5.5.5: icmp_seq=1 ttl=63 time=0.337 ms
+64 bytes from 10.5.5.5: icmp_seq=2 ttl=63 time=0.298 ms
+64 bytes from 10.5.5.5: icmp_seq=3 ttl=63 time=0.720 ms
+64 bytes from 10.5.5.5: icmp_seq=4 ttl=63 time=0.692 ms
+64 bytes from 10.5.5.5: icmp_seq=5 ttl=63 time=0.634 ms
+
+--- 10.5.5.5 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4101ms
+rtt min/avg/max/mdev = 0.298/0.536/0.720/0.181 ms

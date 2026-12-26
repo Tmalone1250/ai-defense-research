@@ -1,0 +1,26 @@
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+O   10.0.1.0/30 [110/10] is directly connected, eth0, weight 1, 02:09:54
+O>* 10.0.1.4/30 [110/20] via 10.0.1.2, eth0, weight 1, 02:09:06
+O   10.0.2.0/30 [110/10] is directly connected, eth1, weight 1, 02:09:54
+O>* 10.0.2.4/30 [110/20] via 10.0.2.2, eth1, weight 1, 02:09:08
+O   10.0.3.0/30 [110/10] is directly connected, eth2, weight 1, 02:09:54
+O>* 10.0.3.4/30 [110/20] via 10.0.3.2, eth2, weight 1, 02:09:08
+O   10.1.1.1/32 [110/0] is directly connected, lo, weight 1, 02:09:54
+O>* 10.2.2.2/32 [110/20] via 10.0.1.2, eth0, weight 1, 02:09:01
+  *                      via 10.0.2.2, eth1, weight 1, 02:09:01
+  *                      via 10.0.3.2, eth2, weight 1, 02:09:01
+O>* 10.3.3.3/32 [110/10] via 10.0.2.2, eth1, weight 1, 02:09:08
+O>* 10.4.4.4/32 [110/10] via 10.0.3.2, eth2, weight 1, 02:09:08
+O>* 10.5.5.5/32 [110/10] via 10.0.1.2, eth0, weight 1, 02:09:06
+O>* 192.168.10.0/24 [110/20] via 10.0.1.2, eth0, weight 1, 01:14:39
+O>* 192.168.20.0/24 [110/20] via 10.0.1.2, eth0, weight 1, 01:14:34
+O>* 192.168.30.0/24 [110/20] via 10.0.1.2, eth0, weight 1, 01:14:34
+O>* 192.168.40.0/24 [110/20] via 10.0.1.2, eth0, weight 1, 01:14:34
+O>* 192.168.50.0/24 [110/20] via 10.0.1.2, eth0, weight 1, 01:14:34

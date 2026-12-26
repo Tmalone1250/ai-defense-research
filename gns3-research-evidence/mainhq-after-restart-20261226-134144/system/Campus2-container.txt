@@ -1,0 +1,4 @@
+Image=gns3/frr:latest
+ImageID=sha256:d2a5e77507d47981ae10a29ca2e03b05053012a0a65e72ce21b9dc3ab7eca89b
+StartedAt=2026-12-26T19:21:37.796233896Z
+Status=running
