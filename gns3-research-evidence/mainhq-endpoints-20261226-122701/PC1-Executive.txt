@@ -1,0 +1,9 @@
+Endpoint: PC1 (Executive)
+Expected IP: 192.168.50.10/24
+Expected gateway: 192.168.50.1
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC1> 
+ERROR: TIMEOUT: console or configuration validation failed

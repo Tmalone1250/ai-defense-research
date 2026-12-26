@@ -1,0 +1,9 @@
+Endpoint: PC3 (Product)
+Expected IP: 192.168.30.10/24
+Expected gateway: 192.168.30.1
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC3> 
+ERROR: TIMEOUT: console or configuration validation failed

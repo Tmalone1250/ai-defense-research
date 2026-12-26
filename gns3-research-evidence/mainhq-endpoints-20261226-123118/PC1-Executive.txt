@@ -1,0 +1,71 @@
+Endpoint: PC1 (Executive)
+Expected IP: 192.168.50.10/24
+Expected gateway: 192.168.50.1
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC1> 
+--- COMMAND: show ip ---
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.50.10/24
+GATEWAY     : 192.168.50.1
+DNS         : 
+MAC         : 00:50:79:66:68:00
+LPORT       : 10032
+RHOST:PORT  : 127.0.0.1:10033
+MTU         : 1500
+
+PC1> 
+--- COMMAND: ping 192.168.50.1 -c 5 ---
+ping 192.168.50.1 -c 5
+
+84 bytes from 192.168.50.1 icmp_seq=1 ttl=64 time=0.521 ms
+84 bytes from 192.168.50.1 icmp_seq=2 ttl=64 time=0.549 ms
+84 bytes from 192.168.50.1 icmp_seq=3 ttl=64 time=0.677 ms
+84 bytes from 192.168.50.1 icmp_seq=4 ttl=64 time=0.776 ms
+84 bytes from 192.168.50.1 icmp_seq=5 ttl=64 time=0.633 ms
+
+PC1> 
+--- COMMAND: ping 192.168.40.10 -c 5 ---
+ping 192.168.40.10 -c 5
+
+84 bytes from 192.168.40.10 icmp_seq=1 ttl=63 time=2.480 ms
+84 bytes from 192.168.40.10 icmp_seq=2 ttl=63 time=1.238 ms
+84 bytes from 192.168.40.10 icmp_seq=3 ttl=63 time=1.275 ms
+84 bytes from 192.168.40.10 icmp_seq=4 ttl=63 time=1.340 ms
+84 bytes from 192.168.40.10 icmp_seq=5 ttl=63 time=0.608 ms
+
+PC1> 
+--- COMMAND: ping 192.168.30.10 -c 5 ---
+ping 192.168.30.10 -c 5
+
+84 bytes from 192.168.30.10 icmp_seq=1 ttl=63 time=2.548 ms
+84 bytes from 192.168.30.10 icmp_seq=2 ttl=63 time=0.493 ms
+84 bytes from 192.168.30.10 icmp_seq=3 ttl=63 time=1.153 ms
+84 bytes from 192.168.30.10 icmp_seq=4 ttl=63 time=0.870 ms
+84 bytes from 192.168.30.10 icmp_seq=5 ttl=63 time=1.572 ms
+
+PC1> 
+--- COMMAND: ping 192.168.20.10 -c 5 ---
+ping 192.168.20.10 -c 5
+
+84 bytes from 192.168.20.10 icmp_seq=1 ttl=63 time=1.761 ms
+84 bytes from 192.168.20.10 icmp_seq=2 ttl=63 time=1.335 ms
+84 bytes from 192.168.20.10 icmp_seq=3 ttl=63 time=1.373 ms
+84 bytes from 192.168.20.10 icmp_seq=4 ttl=63 time=1.996 ms
+84 bytes from 192.168.20.10 icmp_seq=5 ttl=63 time=1.872 ms
+
+PC1> 
+--- COMMAND: ping 192.168.10.10 -c 5 ---
+ping 192.168.10.10 -c 5
+
+84 bytes from 192.168.10.10 icmp_seq=1 ttl=63 time=2.504 ms
+84 bytes from 192.168.10.10 icmp_seq=2 ttl=63 time=1.094 ms
+84 bytes from 192.168.10.10 icmp_seq=3 ttl=63 time=1.995 ms
+84 bytes from 192.168.10.10 icmp_seq=4 ttl=63 time=1.100 ms
+84 bytes from 192.168.10.10 icmp_seq=5 ttl=63 time=1.102 ms
+
+PC1> 

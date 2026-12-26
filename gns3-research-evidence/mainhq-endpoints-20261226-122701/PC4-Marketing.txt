@@ -1,0 +1,9 @@
+Endpoint: PC4 (Marketing)
+Expected IP: 192.168.20.10/24
+Expected gateway: 192.168.20.1
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC4> 
+ERROR: TIMEOUT: console or configuration validation failed

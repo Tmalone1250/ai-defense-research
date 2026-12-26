@@ -1,0 +1,9 @@
+Endpoint: PC5 (Security)
+Expected IP: 192.168.10.10/24
+Expected gateway: 192.168.10.1
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC5> 
+ERROR: TIMEOUT: console or configuration validation failed
