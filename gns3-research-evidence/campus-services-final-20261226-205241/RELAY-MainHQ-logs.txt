@@ -1,0 +1,94 @@
+net.ipv4.ip_forward = 0
+Alchemy Guild Campus Services
+Role: relay-hq
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.10.2/24 fe80::42:c2ff:fe0c:e300/64 
+eth1             UNKNOWN        192.168.20.2/24 fe80::42:c2ff:fe0c:e301/64 
+eth2             UNKNOWN        192.168.30.2/24 fe80::42:c2ff:fe0c:e302/64 
+eth3             UNKNOWN        192.168.40.2/24 fe80::42:c2ff:fe0c:e303/64 
+eth4             UNKNOWN        192.168.50.2/24 fe80::42:c2ff:fe0c:e304/64 
+default via 192.168.10.1 dev eth0 
+192.168.10.0/24 dev eth0 proto kernel scope link src 192.168.10.2 
+192.168.20.0/24 dev eth1 proto kernel scope link src 192.168.20.2 
+192.168.30.0/24 dev eth2 proto kernel scope link src 192.168.30.2 
+192.168.40.0/24 dev eth3 proto kernel scope link src 192.168.40.2 
+192.168.50.0/24 dev eth4 proto kernel scope link src 192.168.50.2 
+dnsmasq[1]: started, version 2.90 DNS disabled
+dnsmasq[1]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth cryptohash DNSSEC loop-detect inotify dumpfile
+dnsmasq-dhcp[1]: DHCP relay from 192.168.50.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay from 192.168.40.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay from 192.168.30.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay from 192.168.20.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay from 192.168.10.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.30.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.40.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.30.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.40.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.30.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.40.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.50.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.50.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.50.2 -> 192.168.100.20
+dnsmasq[1]: exiting on receipt of SIGTERM
+net.ipv4.ip_forward = 0
+Alchemy Guild Campus Services
+Role: relay-hq
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.10.2/24 fe80::42:c2ff:fe0c:e300/64 
+eth1             UNKNOWN        192.168.20.2/24 fe80::42:c2ff:fe0c:e301/64 
+eth2             UNKNOWN        192.168.30.2/24 fe80::42:c2ff:fe0c:e302/64 
+eth3             UNKNOWN        192.168.40.2/24 fe80::42:c2ff:fe0c:e303/64 
+eth4             UNKNOWN        192.168.50.2/24 fe80::42:c2ff:fe0c:e304/64 
+default via 192.168.10.1 dev eth0 
+192.168.10.0/24 dev eth0 proto kernel scope link src 192.168.10.2 
+192.168.20.0/24 dev eth1 proto kernel scope link src 192.168.20.2 
+192.168.30.0/24 dev eth2 proto kernel scope link src 192.168.30.2 
+192.168.40.0/24 dev eth3 proto kernel scope link src 192.168.40.2 
+192.168.50.0/24 dev eth4 proto kernel scope link src 192.168.50.2 
+dnsmasq[1]: started, version 2.90 DNS disabled
+dnsmasq[1]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth cryptohash DNSSEC loop-detect inotify dumpfile
+dnsmasq-dhcp[1]: DHCP relay from 192.168.50.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay from 192.168.40.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay from 192.168.30.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay from 192.168.20.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay from 192.168.10.2 to 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.50.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.40.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.30.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.50.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.40.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.30.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.50.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.40.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.30.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.50.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.50.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.50.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.40.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.40.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.40.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.30.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.30.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.30.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.20.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20
+dnsmasq-dhcp[1]: DHCP relay at 192.168.10.2 -> 192.168.100.20

@@ -1,0 +1,407 @@
+{
+  "timestamp": "2026-12-26T20:02:21.149130-06:00",
+  "dhcp_passed": 5,
+  "dhcp_total": 11,
+  "restoration_passed": 11,
+  "restoration_total": 11,
+  "dhcp_results": [
+    {
+      "endpoint": "PC1",
+      "department": "Executive",
+      "vlan": 50,
+      "assigned_ip": "192.168.50.10/24",
+      "checks": {
+        "dhcp_pool": false,
+        "gateway": true,
+        "dns_server": false,
+        "dhcp_server": true,
+        "domain": false,
+        "lease_duration": false,
+        "ping_192.168.50.1": true,
+        "ping_dns.ag.test": false,
+        "dns_dns.ag.test": false,
+        "ping_intranet.ag.test": false,
+        "dns_intranet.ag.test": false
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "endpoint": "PC2",
+      "department": "Development",
+      "vlan": 40,
+      "assigned_ip": "192.168.40.10/24",
+      "checks": {
+        "dhcp_pool": false,
+        "gateway": true,
+        "dns_server": false,
+        "dhcp_server": true,
+        "domain": false,
+        "lease_duration": false,
+        "ping_192.168.40.1": true,
+        "ping_dns.ag.test": false,
+        "dns_dns.ag.test": false,
+        "ping_intranet.ag.test": false,
+        "dns_intranet.ag.test": false
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "endpoint": "PC3",
+      "department": "Product",
+      "vlan": 30,
+      "assigned_ip": "192.168.30.10/24",
+      "checks": {
+        "dhcp_pool": false,
+        "gateway": true,
+        "dns_server": false,
+        "dhcp_server": true,
+        "domain": false,
+        "lease_duration": false,
+        "ping_192.168.30.1": true,
+        "ping_dns.ag.test": false,
+        "dns_dns.ag.test": false,
+        "ping_intranet.ag.test": false,
+        "dns_intranet.ag.test": false
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "endpoint": "PC4",
+      "department": "Marketing",
+      "vlan": 20,
+      "assigned_ip": "192.168.20.10/24",
+      "checks": {
+        "dhcp_pool": false,
+        "gateway": true,
+        "dns_server": false,
+        "dhcp_server": true,
+        "domain": false,
+        "lease_duration": false,
+        "ping_192.168.20.1": true,
+        "ping_dns.ag.test": false,
+        "dns_dns.ag.test": false,
+        "ping_intranet.ag.test": false,
+        "dns_intranet.ag.test": false
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "endpoint": "PC5",
+      "department": "Security",
+      "vlan": 10,
+      "assigned_ip": "192.168.50.181/24",
+      "checks": {
+        "dhcp_pool": false,
+        "gateway": false,
+        "dns_server": true,
+        "dhcp_server": true,
+        "domain": true,
+        "lease_duration": true,
+        "ping_192.168.10.1": false,
+        "ping_dns.ag.test": false,
+        "dns_dns.ag.test": false,
+        "ping_intranet.ag.test": false,
+        "dns_intranet.ag.test": false
+      },
+      "status": "FAIL",
+      "error": null
+    },
+    {
+      "endpoint": "PC6",
+      "department": "HR",
+      "vlan": 60,
+      "assigned_ip": "192.168.60.182/24",
+      "checks": {
+        "dhcp_pool": true,
+        "gateway": true,
+        "dns_server": true,
+        "dhcp_server": true,
+        "domain": true,
+        "lease_duration": true,
+        "ping_192.168.60.1": true,
+        "ping_dns.ag.test": true,
+        "dns_dns.ag.test": true,
+        "ping_intranet.ag.test": true,
+        "dns_intranet.ag.test": true
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "endpoint": "PC7",
+      "department": "Finance",
+      "vlan": 70,
+      "assigned_ip": "192.168.70.183/24",
+      "checks": {
+        "dhcp_pool": true,
+        "gateway": true,
+        "dns_server": true,
+        "dhcp_server": true,
+        "domain": true,
+        "lease_duration": true,
+        "ping_192.168.70.1": true,
+        "ping_dns.ag.test": true,
+        "dns_dns.ag.test": true,
+        "ping_intranet.ag.test": true,
+        "dns_intranet.ag.test": true
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "endpoint": "PC8",
+      "department": "Legal",
+      "vlan": 80,
+      "assigned_ip": "192.168.80.184/24",
+      "checks": {
+        "dhcp_pool": true,
+        "gateway": true,
+        "dns_server": true,
+        "dhcp_server": true,
+        "domain": true,
+        "lease_duration": true,
+        "ping_192.168.80.1": true,
+        "ping_dns.ag.test": true,
+        "dns_dns.ag.test": true,
+        "ping_intranet.ag.test": true,
+        "dns_intranet.ag.test": true
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "endpoint": "PC9",
+      "department": "Engineering",
+      "vlan": 90,
+      "assigned_ip": "192.168.90.185/24",
+      "checks": {
+        "dhcp_pool": true,
+        "gateway": true,
+        "dns_server": true,
+        "dhcp_server": true,
+        "domain": true,
+        "lease_duration": true,
+        "ping_192.168.90.1": true,
+        "ping_dns.ag.test": true,
+        "dns_dns.ag.test": true,
+        "ping_intranet.ag.test": true,
+        "dns_intranet.ag.test": true
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "endpoint": "PC10",
+      "department": "DataCenter",
+      "vlan": 100,
+      "assigned_ip": "192.168.100.186/24",
+      "checks": {
+        "dhcp_pool": true,
+        "gateway": true,
+        "dns_server": true,
+        "dhcp_server": true,
+        "domain": true,
+        "lease_duration": true,
+        "ping_192.168.100.1": true,
+        "ping_dns.ag.test": true,
+        "dns_dns.ag.test": true,
+        "ping_intranet.ag.test": true,
+        "dns_intranet.ag.test": true
+      },
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "endpoint": "PC11",
+      "department": "ResearchDevelopment",
+      "vlan": 110,
+      "assigned_ip": "192.168.110.10/24",
+      "checks": {
+        "dhcp_pool": false,
+        "gateway": true,
+        "dns_server": false,
+        "dhcp_server": true,
+        "domain": false,
+        "lease_duration": false,
+        "ping_192.168.110.1": true,
+        "ping_dns.ag.test": false,
+        "dns_dns.ag.test": false,
+        "ping_intranet.ag.test": false,
+        "dns_intranet.ag.test": false
+      },
+      "status": "FAIL",
+      "error": null
+    }
+  ],
+  "restoration_results": [
+    {
+      "endpoint": "PC1",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC2",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC3",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC4",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC5",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC6",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC7",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC8",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC9",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC10",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    },
+    {
+      "endpoint": "PC11",
+      "restored": true,
+      "checks": {
+        "IP/MASK": true,
+        "GATEWAY": true,
+        "DNS": true,
+        "DOMAIN NAME": true,
+        "DHCP SERVER": true,
+        "DHCP LEASE": true,
+        "gateway_connectivity": true,
+        "startup_unchanged": true
+      },
+      "error": null
+    }
+  ]
+}

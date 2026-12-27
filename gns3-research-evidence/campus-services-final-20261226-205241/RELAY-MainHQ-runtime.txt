@@ -1,0 +1,27 @@
+Name: /GNS3.RELAY-MainHQ-1.361faef2-c723-4e5d-926b-b1f211ad9c9e
+Image: ag-campus-services:0.4.0
+Running: true
+Network: bridge
+Published ports: {}
+Started: 2026-12-27T02:06:48.971427305Z
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.10.2/24 fe80::42:c2ff:fe0c:e300/64 
+eth1             UNKNOWN        192.168.20.2/24 fe80::42:c2ff:fe0c:e301/64 
+eth2             UNKNOWN        192.168.30.2/24 fe80::42:c2ff:fe0c:e302/64 
+eth3             UNKNOWN        192.168.40.2/24 fe80::42:c2ff:fe0c:e303/64 
+eth4             UNKNOWN        192.168.50.2/24 fe80::42:c2ff:fe0c:e304/64 
+default via 192.168.10.1 dev eth0 
+192.168.10.0/24 dev eth0 proto kernel scope link src 192.168.10.2 
+192.168.20.0/24 dev eth1 proto kernel scope link src 192.168.20.2 
+192.168.30.0/24 dev eth2 proto kernel scope link src 192.168.30.2 
+192.168.40.0/24 dev eth3 proto kernel scope link src 192.168.40.2 
+192.168.50.0/24 dev eth4 proto kernel scope link src 192.168.50.2 
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+fe80::/64 dev eth1 proto kernel metric 256 pref medium
+fe80::/64 dev eth2 proto kernel metric 256 pref medium
+fe80::/64 dev eth3 proto kernel metric 256 pref medium
+fe80::/64 dev eth4 proto kernel metric 256 pref medium
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0            0.0.0.0:67        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=3))

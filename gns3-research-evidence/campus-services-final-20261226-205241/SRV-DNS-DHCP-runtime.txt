@@ -1,0 +1,23 @@
+Name: /GNS3.SRV-DNS-DHCP-1.361faef2-c723-4e5d-926b-b1f211ad9c9e
+Image: ag-campus-services:0.4.0
+Running: true
+Network: bridge
+Published ports: {}
+Started: 2026-12-27T02:51:52.015428261Z
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.100.20/24 fe80::42:8aff:fe56:2d00/64 
+default via 192.168.100.1 dev eth0 
+192.168.100.0/24 dev eth0 proto kernel scope link src 192.168.100.20 
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+Netid State  Recv-Q Send-Q                  Local Address:Port Peer Address:PortProcess                         
+udp   UNCONN 0      0                           127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=8)) 
+udp   UNCONN 0      0                      192.168.100.20:53        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=6)) 
+udp   UNCONN 0      0                        0.0.0.0%eth0:67        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=4)) 
+udp   UNCONN 0      0      [fe80::42:8aff:fe56:2d00]%eth0:53           [::]:*    users:(("dnsmasq",pid=1,fd=15))
+udp   UNCONN 0      0                               [::1]:53           [::]:*    users:(("dnsmasq",pid=1,fd=10))
+tcp   LISTEN 0      32                     192.168.100.20:53        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=7)) 
+tcp   LISTEN 0      32                          127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=9)) 
+tcp   LISTEN 0      32     [fe80::42:8aff:fe56:2d00]%eth0:53           [::]:*    users:(("dnsmasq",pid=1,fd=16))
+tcp   LISTEN 0      32                              [::1]:53           [::]:*    users:(("dnsmasq",pid=1,fd=11))

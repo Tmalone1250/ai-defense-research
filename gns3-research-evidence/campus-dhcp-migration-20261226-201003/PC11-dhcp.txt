@@ -1,0 +1,48 @@
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC11> ip dhcp
+DDORA IP 192.168.110.187/24 GW 192.168.110.1
+
+PC11> show ip
+
+NAME        : PC11[1]
+IP/MASK     : 192.168.110.187/24
+GATEWAY     : 192.168.110.1
+DNS         : 192.168.100.20  
+DHCP SERVER : 192.168.100.20
+DHCP LEASE  : 43200, 43200/21600/37800
+DOMAIN NAME : ag.test
+MAC         : 00:50:79:66:68:0a
+LPORT       : 10076
+RHOST:PORT  : 127.0.0.1:10077
+MTU         : 1500
+
+PC11> ping 192.168.110.1
+
+84 bytes from 192.168.110.1 icmp_seq=1 ttl=64 time=0.464 ms
+84 bytes from 192.168.110.1 icmp_seq=2 ttl=64 time=0.586 ms
+84 bytes from 192.168.110.1 icmp_seq=3 ttl=64 time=0.757 ms
+84 bytes from 192.168.110.1 icmp_seq=4 ttl=64 time=0.765 ms
+84 bytes from 192.168.110.1 icmp_seq=5 ttl=64 time=0.694 ms
+
+PC11> ping dns.ag.test
+dns.ag.test resolved to 192.168.100.20
+
+84 bytes from 192.168.100.20 icmp_seq=1 ttl=63 time=0.508 ms
+84 bytes from 192.168.100.20 icmp_seq=2 ttl=63 time=0.869 ms
+84 bytes from 192.168.100.20 icmp_seq=3 ttl=63 time=1.022 ms
+84 bytes from 192.168.100.20 icmp_seq=4 ttl=63 time=0.804 ms
+84 bytes from 192.168.100.20 icmp_seq=5 ttl=63 time=0.360 ms
+
+PC11> ping intranet.ag.test
+intranet.ag.test resolved to 192.168.100.22
+
+84 bytes from 192.168.100.22 icmp_seq=1 ttl=63 time=0.707 ms
+84 bytes from 192.168.100.22 icmp_seq=2 ttl=63 time=0.599 ms
+84 bytes from 192.168.100.22 icmp_seq=3 ttl=63 time=1.171 ms
+84 bytes from 192.168.100.22 icmp_seq=4 ttl=63 time=0.419 ms
+84 bytes from 192.168.100.22 icmp_seq=5 ttl=63 time=1.090 ms
+
+PC11> 

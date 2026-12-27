@@ -1,0 +1,36 @@
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC5> ip dhcp
+DDORA IP 192.168.50.181/24 GW 192.168.50.1
+
+PC5> show ip
+
+NAME        : PC5[1]
+IP/MASK     : 192.168.50.181/24
+GATEWAY     : 192.168.50.1
+DNS         : 192.168.100.20  
+DHCP SERVER : 192.168.100.20
+DHCP LEASE  : 43199, 43200/21600/37800
+DOMAIN NAME : ag.test
+MAC         : 00:50:79:66:68:04
+LPORT       : 10064
+RHOST:PORT  : 127.0.0.1:10065
+MTU         : 1500
+
+PC5> ping 192.168.10.1
+
+192.168.10.1 icmp_seq=1 timeout
+192.168.10.1 icmp_seq=2 timeout
+192.168.10.1 icmp_seq=3 timeout
+192.168.10.1 icmp_seq=4 timeout
+192.168.10.1 icmp_seq=5 timeout
+
+PC5> ping dns.ag.test
+Cannot resolve dns.ag.test
+
+PC5> ping intranet.ag.test
+Cannot resolve intranet.ag.test
+
+PC5> 

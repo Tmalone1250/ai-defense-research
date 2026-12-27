@@ -1,0 +1,34 @@
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC2> ip dhcp
+DDD
+Can't find dhcp server
+
+PC2> show ip
+
+NAME        : PC2[1]
+IP/MASK     : 192.168.40.10/24
+GATEWAY     : 192.168.40.1
+DNS         : 
+MAC         : 00:50:79:66:68:01
+LPORT       : 10058
+RHOST:PORT  : 127.0.0.1:10059
+MTU         : 1500
+
+PC2> ping 192.168.40.1
+
+84 bytes from 192.168.40.1 icmp_seq=1 ttl=64 time=0.359 ms
+84 bytes from 192.168.40.1 icmp_seq=2 ttl=64 time=0.528 ms
+84 bytes from 192.168.40.1 icmp_seq=3 ttl=64 time=0.553 ms
+84 bytes from 192.168.40.1 icmp_seq=4 ttl=64 time=0.241 ms
+84 bytes from 192.168.40.1 icmp_seq=5 ttl=64 time=0.463 ms
+
+PC2> ping dns.ag.test
+Cannot resolve dns.ag.test
+
+PC2> ping intranet.ag.test
+Cannot resolve intranet.ag.test
+
+PC2> 

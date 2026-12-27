@@ -1,0 +1,100 @@
+dnsmasq-dhcp[1]: 1785395496 sent size:  4 option:  6 dns-server  192.168.100.20
+dnsmasq-dhcp[1]: 3433571126 available DHCP range: 192.168.90.100 -- 192.168.90.199
+dnsmasq-dhcp[1]: 3433571126 client provides name: PC9
+dnsmasq-dhcp[1]: 3433571126 DHCPDISCOVER(eth0) 00:50:79:66:68:08 
+dnsmasq-dhcp[1]: 3433571126 tags: v90, eth0
+dnsmasq-dhcp[1]: 3433571126 DHCPOFFER(eth0) 192.168.90.185 00:50:79:66:68:08 
+dnsmasq-dhcp[1]: 3433571126 next server: 192.168.100.20
+dnsmasq-dhcp[1]: 3433571126 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 54 server-identifier  192.168.100.20
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 51 lease-time  12h
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 58 T1  6h
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 59 T2  10h30m
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 28 broadcast  192.168.90.255
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option:  3 router  192.168.90.1
+dnsmasq-dhcp[1]: 3433571126 sent size:  7 option: 15 domain-name  ag.test
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option:  6 dns-server  192.168.100.20
+dnsmasq-dhcp[1]: 3433571126 available DHCP range: 192.168.90.100 -- 192.168.90.199
+dnsmasq-dhcp[1]: 3433571126 client provides name: PC9
+dnsmasq-dhcp[1]: 3433571126 DHCPREQUEST(eth0) 192.168.90.185 00:50:79:66:68:08 
+dnsmasq-dhcp[1]: 3433571126 tags: v90, eth0
+dnsmasq-dhcp[1]: 3433571126 DHCPACK(eth0) 192.168.90.185 00:50:79:66:68:08 PC9
+dnsmasq-dhcp[1]: 3433571126 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+dnsmasq-dhcp[1]: 3433571126 next server: 192.168.100.20
+dnsmasq-dhcp[1]: 3433571126 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 54 server-identifier  192.168.100.20
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 51 lease-time  12h
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 58 T1  6h
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 59 T2  10h30m
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option: 28 broadcast  192.168.90.255
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option:  3 router  192.168.90.1
+dnsmasq-dhcp[1]: 3433571126 sent size:  7 option: 15 domain-name  ag.test
+dnsmasq-dhcp[1]: 3433571126 sent size:  4 option:  6 dns-server  192.168.100.20
+dnsmasq-dhcp[1]: 2709801072 available DHCP range: 192.168.100.100 -- 192.168.100.199
+dnsmasq-dhcp[1]: 2709801072 client provides name: PC10
+dnsmasq-dhcp[1]: 2709801072 DHCPDISCOVER(eth0) 00:50:79:66:68:09 
+dnsmasq-dhcp[1]: 2709801072 tags: v100, eth0
+dnsmasq-dhcp[1]: 2709801072 DHCPOFFER(eth0) 192.168.100.186 00:50:79:66:68:09 
+dnsmasq-dhcp[1]: 2709801072 next server: 192.168.100.20
+dnsmasq-dhcp[1]: 2709801072 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 54 server-identifier  192.168.100.20
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 51 lease-time  12h
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 58 T1  6h
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 59 T2  10h30m
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 28 broadcast  192.168.100.255
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option:  3 router  192.168.100.1
+dnsmasq-dhcp[1]: 2709801072 sent size:  7 option: 15 domain-name  ag.test
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option:  6 dns-server  192.168.100.20
+dnsmasq-dhcp[1]: 2709801072 available DHCP range: 192.168.100.100 -- 192.168.100.199
+dnsmasq-dhcp[1]: 2709801072 client provides name: PC10
+dnsmasq-dhcp[1]: 2709801072 DHCPREQUEST(eth0) 192.168.100.186 00:50:79:66:68:09 
+dnsmasq-dhcp[1]: 2709801072 tags: v100, eth0
+dnsmasq-dhcp[1]: 2709801072 DHCPACK(eth0) 192.168.100.186 00:50:79:66:68:09 PC10
+dnsmasq-dhcp[1]: 2709801072 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+dnsmasq-dhcp[1]: 2709801072 next server: 192.168.100.20
+dnsmasq-dhcp[1]: 2709801072 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 54 server-identifier  192.168.100.20
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 51 lease-time  12h
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 58 T1  6h
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 59 T2  10h30m
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option: 28 broadcast  192.168.100.255
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option:  3 router  192.168.100.1
+dnsmasq-dhcp[1]: 2709801072 sent size:  7 option: 15 domain-name  ag.test
+dnsmasq-dhcp[1]: 2709801072 sent size:  4 option:  6 dns-server  192.168.100.20
+dnsmasq-dhcp[1]: 3827019133 available DHCP range: 192.168.110.100 -- 192.168.110.199
+dnsmasq-dhcp[1]: 3827019133 client provides name: PC11
+dnsmasq-dhcp[1]: 3827019133 DHCPDISCOVER(eth0) 00:50:79:66:68:0a 
+dnsmasq-dhcp[1]: 3827019133 tags: v110, eth0
+dnsmasq-dhcp[1]: 3827019133 DHCPOFFER(eth0) 192.168.110.187 00:50:79:66:68:0a 
+dnsmasq-dhcp[1]: 3827019133 next server: 192.168.100.20
+dnsmasq-dhcp[1]: 3827019133 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 54 server-identifier  192.168.100.20
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 51 lease-time  12h
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 58 T1  6h
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 59 T2  10h30m
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 28 broadcast  192.168.110.255
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option:  3 router  192.168.110.1
+dnsmasq-dhcp[1]: 3827019133 sent size:  7 option: 15 domain-name  ag.test
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option:  6 dns-server  192.168.100.20
+dnsmasq-dhcp[1]: 3827019133 available DHCP range: 192.168.110.100 -- 192.168.110.199
+dnsmasq-dhcp[1]: 3827019133 client provides name: PC11
+dnsmasq-dhcp[1]: 3827019133 DHCPREQUEST(eth0) 192.168.110.187 00:50:79:66:68:0a 
+dnsmasq-dhcp[1]: 3827019133 tags: v110, eth0
+dnsmasq-dhcp[1]: 3827019133 DHCPACK(eth0) 192.168.110.187 00:50:79:66:68:0a PC11
+dnsmasq-dhcp[1]: 3827019133 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+dnsmasq-dhcp[1]: 3827019133 next server: 192.168.100.20
+dnsmasq-dhcp[1]: 3827019133 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 54 server-identifier  192.168.100.20
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 51 lease-time  12h
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 58 T1  6h
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 59 T2  10h30m
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option: 28 broadcast  192.168.110.255
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option:  3 router  192.168.110.1
+dnsmasq-dhcp[1]: 3827019133 sent size:  7 option: 15 domain-name  ag.test
+dnsmasq-dhcp[1]: 3827019133 sent size:  4 option:  6 dns-server  192.168.100.20

@@ -1,0 +1,15 @@
+Name: /GNS3.SRV-Intranet-1.361faef2-c723-4e5d-926b-b1f211ad9c9e
+Image: ag-campus-services:0.4.0
+Running: true
+Network: bridge
+Published ports: {}
+Started: 2026-12-27T01:17:11.907479346Z
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.100.22/24 fe80::42:faff:fe44:bb00/64 
+default via 192.168.100.1 dev eth0 
+192.168.100.0/24 dev eth0 proto kernel scope link src 192.168.100.22 
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+Netid State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      5      192.168.100.22:8080      0.0.0.0:*    users:(("python3",pid=1,fd=3))

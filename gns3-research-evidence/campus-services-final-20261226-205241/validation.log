@@ -1,0 +1,164 @@
+=== SERVICE APPLIANCE INVENTORY ===
+Collecting SRV-DNS-DHCP...
+Name: /GNS3.SRV-DNS-DHCP-1.361faef2-c723-4e5d-926b-b1f211ad9c9e
+Image: ag-campus-services:0.4.0
+Running: true
+Network: bridge
+Published ports: {}
+Started: 2026-12-27T02:51:52.015428261Z
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.100.20/24 fe80::42:8aff:fe56:2d00/64 
+default via 192.168.100.1 dev eth0 
+192.168.100.0/24 dev eth0 proto kernel scope link src 192.168.100.20 
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+Netid State  Recv-Q Send-Q                  Local Address:Port Peer Address:PortProcess                         
+udp   UNCONN 0      0                           127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=8)) 
+udp   UNCONN 0      0                      192.168.100.20:53        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=6)) 
+udp   UNCONN 0      0                        0.0.0.0%eth0:67        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=4)) 
+udp   UNCONN 0      0      [fe80::42:8aff:fe56:2d00]%eth0:53           [::]:*    users:(("dnsmasq",pid=1,fd=15))
+udp   UNCONN 0      0                               [::1]:53           [::]:*    users:(("dnsmasq",pid=1,fd=10))
+tcp   LISTEN 0      32                     192.168.100.20:53        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=7)) 
+tcp   LISTEN 0      32                          127.0.0.1:53        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=9)) 
+tcp   LISTEN 0      32     [fe80::42:8aff:fe56:2d00]%eth0:53           [::]:*    users:(("dnsmasq",pid=1,fd=16))
+tcp   LISTEN 0      32                              [::1]:53           [::]:*    users:(("dnsmasq",pid=1,fd=11))
+Collecting SRV-Intranet...
+Name: /GNS3.SRV-Intranet-1.361faef2-c723-4e5d-926b-b1f211ad9c9e
+Image: ag-campus-services:0.4.0
+Running: true
+Network: bridge
+Published ports: {}
+Started: 2026-12-27T01:17:11.907479346Z
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.100.22/24 fe80::42:faff:fe44:bb00/64 
+default via 192.168.100.1 dev eth0 
+192.168.100.0/24 dev eth0 proto kernel scope link src 192.168.100.22 
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+Netid State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      5      192.168.100.22:8080      0.0.0.0:*    users:(("python3",pid=1,fd=3))
+Collecting RELAY-MainHQ...
+Name: /GNS3.RELAY-MainHQ-1.361faef2-c723-4e5d-926b-b1f211ad9c9e
+Image: ag-campus-services:0.4.0
+Running: true
+Network: bridge
+Published ports: {}
+Started: 2026-12-27T02:06:48.971427305Z
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.10.2/24 fe80::42:c2ff:fe0c:e300/64 
+eth1             UNKNOWN        192.168.20.2/24 fe80::42:c2ff:fe0c:e301/64 
+eth2             UNKNOWN        192.168.30.2/24 fe80::42:c2ff:fe0c:e302/64 
+eth3             UNKNOWN        192.168.40.2/24 fe80::42:c2ff:fe0c:e303/64 
+eth4             UNKNOWN        192.168.50.2/24 fe80::42:c2ff:fe0c:e304/64 
+default via 192.168.10.1 dev eth0 
+192.168.10.0/24 dev eth0 proto kernel scope link src 192.168.10.2 
+192.168.20.0/24 dev eth1 proto kernel scope link src 192.168.20.2 
+192.168.30.0/24 dev eth2 proto kernel scope link src 192.168.30.2 
+192.168.40.0/24 dev eth3 proto kernel scope link src 192.168.40.2 
+192.168.50.0/24 dev eth4 proto kernel scope link src 192.168.50.2 
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+fe80::/64 dev eth1 proto kernel metric 256 pref medium
+fe80::/64 dev eth2 proto kernel metric 256 pref medium
+fe80::/64 dev eth3 proto kernel metric 256 pref medium
+fe80::/64 dev eth4 proto kernel metric 256 pref medium
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0            0.0.0.0:67        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=3))
+Collecting RELAY-Admin...
+Name: /GNS3.RELAY-Admin-1.361faef2-c723-4e5d-926b-b1f211ad9c9e
+Image: ag-campus-services:0.4.0
+Running: true
+Network: bridge
+Published ports: {}
+Started: 2026-12-27T01:21:27.635700551Z
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.60.2/24 fe80::42:ecff:fe70:2900/64 
+eth1             UNKNOWN        192.168.70.2/24 fe80::42:ecff:fe70:2901/64 
+eth2             UNKNOWN        192.168.80.2/24 fe80::42:ecff:fe70:2902/64 
+default via 192.168.60.1 dev eth0 
+192.168.60.0/24 dev eth0 proto kernel scope link src 192.168.60.2 
+192.168.70.0/24 dev eth1 proto kernel scope link src 192.168.70.2 
+192.168.80.0/24 dev eth2 proto kernel scope link src 192.168.80.2 
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+fe80::/64 dev eth1 proto kernel metric 256 pref medium
+fe80::/64 dev eth2 proto kernel metric 256 pref medium
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0            0.0.0.0:67        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=3))
+Collecting RELAY-Tech...
+Name: /GNS3.RELAY-Tech-1.361faef2-c723-4e5d-926b-b1f211ad9c9e
+Image: ag-campus-services:0.4.0
+Running: true
+Network: bridge
+Published ports: {}
+Started: 2026-12-27T01:24:26.824091162Z
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.90.2/24 fe80::42:3fff:fe7f:8200/64 
+eth1             UNKNOWN        192.168.110.2/24 fe80::42:3fff:fe7f:8201/64 
+default via 192.168.90.1 dev eth0 
+192.168.90.0/24 dev eth0 proto kernel scope link src 192.168.90.2 
+192.168.110.0/24 dev eth1 proto kernel scope link src 192.168.110.2 
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+fe80::/64 dev eth1 proto kernel metric 256 pref medium
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0            0.0.0.0:67        0.0.0.0:*    users:(("dnsmasq",pid=1,fd=3))
+=== CROSS-BUILDING SERVICE VALIDATION ===
+Testing from RELAY-MainHQ...
+PASS: RELAY-MainHQ DNS and HTTP validation.
+Testing from RELAY-Admin...
+PASS: RELAY-Admin DNS and HTTP validation.
+Testing from RELAY-Tech...
+PASS: RELAY-Tech DNS and HTTP validation.
+=== GNS3 TOPOLOGY INVENTORY ===
+Campus1 docker
+MainHQ docker
+Campus2 docker
+Admin docker
+Tech docker
+SW-Executive ethernet_switch
+SW-Development ethernet_switch
+SW-Product ethernet_switch
+SW-Marketing ethernet_switch
+SW-Security ethernet_switch
+PC1 vpcs
+PC2 vpcs
+PC3 vpcs
+PC4 vpcs
+PC5 vpcs
+SW-HR ethernet_switch
+SW-Finance ethernet_switch
+SW-Legal ethernet_switch
+SW-Engineering ethernet_switch
+SW-DataCenter ethernet_switch
+SW-RD ethernet_switch
+PC6 vpcs
+PC7 vpcs
+PC8 vpcs
+PC9 vpcs
+PC10 vpcs
+PC11 vpcs
+SRV-Intranet-1 docker
+SRV-DNS-DHCP-1 docker
+RELAY-Tech-1 docker
+RELAY-MainHQ-1 docker
+RELAY-Admin-1 docker
+PC12 vpcs
+PC13 vpcs
+
+Node counts:
+docker: 10
+ethernet_switch: 11
+vpcs: 13
+
+Total nodes: 34
+Total links: 42
+Cloud/NAT nodes: []
+PASS: No Cloud or NAT nodes in topology.
+
+Evidence saved to: gns3-research-evidence/campus-services-final-20261226-205241

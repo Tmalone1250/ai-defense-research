@@ -1,0 +1,11 @@
+net.ipv4.ip_forward = 0
+Alchemy Guild Campus Services
+Role: web
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UNKNOWN        192.168.100.22/24 fe80::42:faff:fe44:bb00/64 
+default via 192.168.100.1 dev eth0 
+192.168.100.0/24 dev eth0 proto kernel scope link src 192.168.100.22 
+Serving HTTP on 192.168.100.22 port 8080 (http://192.168.100.22:8080/) ...
+192.168.10.2 - - [27/Dec/2026 01:51:53] "GET / HTTP/1.1" 200 -
+192.168.60.2 - - [27/Dec/2026 01:51:53] "GET / HTTP/1.1" 200 -
+192.168.90.2 - - [27/Dec/2026 01:51:53] "GET / HTTP/1.1" 200 -

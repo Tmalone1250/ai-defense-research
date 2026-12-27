@@ -1,0 +1,16 @@
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC7> show ip
+
+NAME        : PC7[1]
+IP/MASK     : 192.168.70.10/24
+GATEWAY     : 192.168.70.1
+DNS         : 
+MAC         : 00:50:79:66:68:06
+LPORT       : 10068
+RHOST:PORT  : 127.0.0.1:10069
+MTU         : 1500
+
+PC7> 

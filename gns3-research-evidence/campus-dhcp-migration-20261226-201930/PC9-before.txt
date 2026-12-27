@@ -1,0 +1,16 @@
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC9> show ip
+
+NAME        : PC9[1]
+IP/MASK     : 192.168.90.10/24
+GATEWAY     : 192.168.90.1
+DNS         : 
+MAC         : 00:50:79:66:68:08
+LPORT       : 10072
+RHOST:PORT  : 127.0.0.1:10073
+MTU         : 1500
+
+PC9> 

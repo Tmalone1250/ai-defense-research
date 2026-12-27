@@ -1,0 +1,81 @@
+#!/bin/bash
+set -euo pipefail
+
+ROLE="${1:-}"
+
+case "$ROLE" in
+    server)
+        addresses=(192.168.100.20)
+        ;;
+    web)
+        addresses=(192.168.100.22)
+        ;;
+    relay-hq)
+        addresses=(
+            192.168.10.2
+            192.168.20.2
+            192.168.30.2
+            192.168.40.2
+            192.168.50.2
+        )
+        ;;
+    relay-admin)
+        addresses=(
+            192.168.60.2
+            192.168.70.2
+            192.168.80.2
+        )
+        ;;
+    relay-tech)
+        addresses=(
+            192.168.90.2
+            192.168.110.2
+        )
+        ;;
+    *)
+        echo "Unknown role: $ROLE"
+        exit 1
+        ;;
+esac
+
+# Prevent the service appliances from routing between departments.
+# This applies only inside the container.
+if [ "$(cat /proc/sys/net/ipv4/ip_forward)" != "0" ]; then
+    sysctl -w net.ipv4.ip_forward=0
+fi
+
+for i in "${!addresses[@]}"; do
+    iface="eth${i}"
+
+    for attempt in $(seq 1 30); do
+        if ip link show "$iface" >/dev/null 2>&1; then
+            break
+        fi
+        sleep 1
+    done
+
+    ip link set "$iface" up
+    ip address replace "${addresses[$i]}/24" dev "$iface"
+done
+
+gateway="${addresses[0]%.*}.1"
+
+ip route replace default via "$gateway" dev eth0
+
+echo "Alchemy Guild Campus Services"
+echo "Role: $ROLE"
+
+ip -br address
+ip route
+
+case "$ROLE" in
+    web)
+        exec python3 -m http.server 8080 \
+            --bind 192.168.100.22 \
+            --directory /opt/aglab/www
+        ;;
+    *)
+        exec dnsmasq --keep-in-foreground \
+            --conf-file="/opt/aglab/configs/${ROLE}.conf"
+        ;;
+esac

@@ -1,0 +1,35 @@
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC1> clear ip
+IPv4 address/mask, gateway, DNS, and DHCP cleared
+
+PC1> load startup.vpc
+
+Executing the file "startup.vpc"
+
+
+Checking for duplicate address...
+PC1 : 192.168.50.10 255.255.255.0 gateway 192.168.50.1
+
+PC1> show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.50.10/24
+GATEWAY     : 192.168.50.1
+DNS         : 
+MAC         : 00:50:79:66:68:00
+LPORT       : 10056
+RHOST:PORT  : 127.0.0.1:10057
+MTU         : 1500
+
+PC1> ping 192.168.50.1
+
+84 bytes from 192.168.50.1 icmp_seq=1 ttl=64 time=0.546 ms
+84 bytes from 192.168.50.1 icmp_seq=2 ttl=64 time=0.591 ms
+84 bytes from 192.168.50.1 icmp_seq=3 ttl=64 time=0.483 ms
+84 bytes from 192.168.50.1 icmp_seq=4 ttl=64 time=0.684 ms
+84 bytes from 192.168.50.1 icmp_seq=5 ttl=64 time=0.676 ms
+
+PC1> 

@@ -1,0 +1,49 @@
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC10> ip dhcp
+DDORRRA
+Can't get ip address from dhcp server
+
+PC10> show ip
+
+NAME        : PC10[1]
+IP/MASK     : 192.168.100.186/24
+GATEWAY     : 192.168.100.1
+DNS         : 192.168.100.20  
+DHCP SERVER : 192.168.100.20
+DHCP LEASE  : 0, 43200/21600/37800
+DOMAIN NAME : ag.test
+MAC         : 00:50:79:66:68:09
+LPORT       : 10074
+RHOST:PORT  : 127.0.0.1:10075
+MTU         : 1500
+
+PC10> ping 192.168.100.1
+
+84 bytes from 192.168.100.1 icmp_seq=1 ttl=64 time=0.395 ms
+84 bytes from 192.168.100.1 icmp_seq=2 ttl=64 time=0.657 ms
+84 bytes from 192.168.100.1 icmp_seq=3 ttl=64 time=0.636 ms
+84 bytes from 192.168.100.1 icmp_seq=4 ttl=64 time=0.674 ms
+84 bytes from 192.168.100.1 icmp_seq=5 ttl=64 time=0.329 ms
+
+PC10> ping dns.ag.test
+dns.ag.test resolved to 192.168.100.20
+
+84 bytes from 192.168.100.20 icmp_seq=1 ttl=64 time=0.498 ms
+84 bytes from 192.168.100.20 icmp_seq=2 ttl=64 time=0.743 ms
+84 bytes from 192.168.100.20 icmp_seq=3 ttl=64 time=0.638 ms
+84 bytes from 192.168.100.20 icmp_seq=4 ttl=64 time=0.345 ms
+84 bytes from 192.168.100.20 icmp_seq=5 ttl=64 time=0.491 ms
+
+PC10> ping intranet.ag.test
+intranet.ag.test resolved to 192.168.100.22
+
+84 bytes from 192.168.100.22 icmp_seq=1 ttl=64 time=0.474 ms
+84 bytes from 192.168.100.22 icmp_seq=2 ttl=64 time=0.654 ms
+84 bytes from 192.168.100.22 icmp_seq=3 ttl=64 time=0.639 ms
+84 bytes from 192.168.100.22 icmp_seq=4 ttl=64 time=0.565 ms
+84 bytes from 192.168.100.22 icmp_seq=5 ttl=64 time=0.273 ms
+
+PC10> 

@@ -1,0 +1,131 @@
+Endpoint: PC11 (RD)
+Expected IP: 192.168.110.10/24
+Expected gateway: 192.168.110.1
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+
+PC11> 
+--- COMMAND: show ip ---
+show ip
+
+NAME        : PC11[1]
+IP/MASK     : 192.168.110.10/24
+GATEWAY     : 192.168.110.1
+DNS         : 
+MAC         : 00:50:79:66:68:0a
+LPORT       : 10076
+RHOST:PORT  : 127.0.0.1:10077
+MTU         : 1500
+
+PC11> 
+--- COMMAND: ping 192.168.110.1 -c 5 ---
+ping 192.168.110.1 -c 5
+
+84 bytes from 192.168.110.1 icmp_seq=1 ttl=64 time=0.175 ms
+84 bytes from 192.168.110.1 icmp_seq=2 ttl=64 time=0.665 ms
+84 bytes from 192.168.110.1 icmp_seq=3 ttl=64 time=0.732 ms
+84 bytes from 192.168.110.1 icmp_seq=4 ttl=64 time=0.266 ms
+84 bytes from 192.168.110.1 icmp_seq=5 ttl=64 time=0.709 ms
+
+PC11> 
+--- COMMAND: ping 192.168.50.10 -c 5 ---
+ping 192.168.50.10 -c 5
+
+84 bytes from 192.168.50.10 icmp_seq=1 ttl=61 time=1.578 ms
+84 bytes from 192.168.50.10 icmp_seq=2 ttl=61 time=0.956 ms
+84 bytes from 192.168.50.10 icmp_seq=3 ttl=61 time=1.769 ms
+84 bytes from 192.168.50.10 icmp_seq=4 ttl=61 time=1.556 ms
+84 bytes from 192.168.50.10 icmp_seq=5 ttl=61 time=1.528 ms
+
+PC11> 
+--- COMMAND: ping 192.168.40.10 -c 5 ---
+ping 192.168.40.10 -c 5
+
+84 bytes from 192.168.40.10 icmp_seq=1 ttl=61 time=1.479 ms
+84 bytes from 192.168.40.10 icmp_seq=2 ttl=61 time=1.838 ms
+84 bytes from 192.168.40.10 icmp_seq=3 ttl=61 time=0.788 ms
+84 bytes from 192.168.40.10 icmp_seq=4 ttl=61 time=1.831 ms
+84 bytes from 192.168.40.10 icmp_seq=5 ttl=61 time=0.680 ms
+
+PC11> 
+--- COMMAND: ping 192.168.30.10 -c 5 ---
+ping 192.168.30.10 -c 5
+
+84 bytes from 192.168.30.10 icmp_seq=1 ttl=61 time=1.399 ms
+84 bytes from 192.168.30.10 icmp_seq=2 ttl=61 time=2.020 ms
+84 bytes from 192.168.30.10 icmp_seq=3 ttl=61 time=1.892 ms
+84 bytes from 192.168.30.10 icmp_seq=4 ttl=61 time=0.698 ms
+84 bytes from 192.168.30.10 icmp_seq=5 ttl=61 time=1.907 ms
+
+PC11> 
+--- COMMAND: ping 192.168.20.10 -c 5 ---
+ping 192.168.20.10 -c 5
+
+84 bytes from 192.168.20.10 icmp_seq=1 ttl=61 time=1.408 ms
+84 bytes from 192.168.20.10 icmp_seq=2 ttl=61 time=1.862 ms
+84 bytes from 192.168.20.10 icmp_seq=3 ttl=61 time=1.874 ms
+84 bytes from 192.168.20.10 icmp_seq=4 ttl=61 time=1.817 ms
+84 bytes from 192.168.20.10 icmp_seq=5 ttl=61 time=1.251 ms
+
+PC11> 
+--- COMMAND: ping 192.168.10.10 -c 5 ---
+ping 192.168.10.10 -c 5
+
+84 bytes from 192.168.10.10 icmp_seq=1 ttl=61 time=1.340 ms
+84 bytes from 192.168.10.10 icmp_seq=2 ttl=61 time=0.788 ms
+84 bytes from 192.168.10.10 icmp_seq=3 ttl=61 time=1.805 ms
+84 bytes from 192.168.10.10 icmp_seq=4 ttl=61 time=0.827 ms
+84 bytes from 192.168.10.10 icmp_seq=5 ttl=61 time=1.650 ms
+
+PC11> 
+--- COMMAND: ping 192.168.60.10 -c 5 ---
+ping 192.168.60.10 -c 5
+
+84 bytes from 192.168.60.10 icmp_seq=1 ttl=61 time=0.541 ms
+84 bytes from 192.168.60.10 icmp_seq=2 ttl=61 time=0.564 ms
+84 bytes from 192.168.60.10 icmp_seq=3 ttl=61 time=1.454 ms
+84 bytes from 192.168.60.10 icmp_seq=4 ttl=61 time=1.687 ms
+84 bytes from 192.168.60.10 icmp_seq=5 ttl=61 time=1.642 ms
+
+PC11> 
+--- COMMAND: ping 192.168.70.10 -c 5 ---
+ping 192.168.70.10 -c 5
+
+84 bytes from 192.168.70.10 icmp_seq=1 ttl=61 time=0.522 ms
+84 bytes from 192.168.70.10 icmp_seq=2 ttl=61 time=1.818 ms
+84 bytes from 192.168.70.10 icmp_seq=3 ttl=61 time=1.644 ms
+84 bytes from 192.168.70.10 icmp_seq=4 ttl=61 time=1.707 ms
+84 bytes from 192.168.70.10 icmp_seq=5 ttl=61 time=0.685 ms
+
+PC11> 
+--- COMMAND: ping 192.168.80.10 -c 5 ---
+ping 192.168.80.10 -c 5
+
+84 bytes from 192.168.80.10 icmp_seq=1 ttl=61 time=1.452 ms
+84 bytes from 192.168.80.10 icmp_seq=2 ttl=61 time=0.560 ms
+84 bytes from 192.168.80.10 icmp_seq=3 ttl=61 time=1.615 ms
+84 bytes from 192.168.80.10 icmp_seq=4 ttl=61 time=1.797 ms
+84 bytes from 192.168.80.10 icmp_seq=5 ttl=61 time=1.500 ms
+
+PC11> 
+--- COMMAND: ping 192.168.90.10 -c 5 ---
+ping 192.168.90.10 -c 5
+
+84 bytes from 192.168.90.10 icmp_seq=1 ttl=63 time=0.745 ms
+84 bytes from 192.168.90.10 icmp_seq=2 ttl=63 time=1.113 ms
+84 bytes from 192.168.90.10 icmp_seq=3 ttl=63 time=1.203 ms
+84 bytes from 192.168.90.10 icmp_seq=4 ttl=63 time=1.235 ms
+84 bytes from 192.168.90.10 icmp_seq=5 ttl=63 time=1.246 ms
+
+PC11> 
+--- COMMAND: ping 192.168.100.10 -c 5 ---
+ping 192.168.100.10 -c 5
+
+84 bytes from 192.168.100.10 icmp_seq=1 ttl=63 time=1.161 ms
+84 bytes from 192.168.100.10 icmp_seq=2 ttl=63 time=1.053 ms
+84 bytes from 192.168.100.10 icmp_seq=3 ttl=63 time=1.109 ms
+84 bytes from 192.168.100.10 icmp_seq=4 ttl=63 time=1.186 ms
+84 bytes from 192.168.100.10 icmp_seq=5 ttl=63 time=0.386 ms
+
+PC11> 

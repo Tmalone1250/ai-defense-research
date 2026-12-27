@@ -1,0 +1,44 @@
+Campus1 docker
+MainHQ docker
+Campus2 docker
+Admin docker
+Tech docker
+SW-Executive ethernet_switch
+SW-Development ethernet_switch
+SW-Product ethernet_switch
+SW-Marketing ethernet_switch
+SW-Security ethernet_switch
+PC1 vpcs
+PC2 vpcs
+PC3 vpcs
+PC4 vpcs
+PC5 vpcs
+SW-HR ethernet_switch
+SW-Finance ethernet_switch
+SW-Legal ethernet_switch
+SW-Engineering ethernet_switch
+SW-DataCenter ethernet_switch
+SW-RD ethernet_switch
+PC6 vpcs
+PC7 vpcs
+PC8 vpcs
+PC9 vpcs
+PC10 vpcs
+PC11 vpcs
+SRV-Intranet-1 docker
+SRV-DNS-DHCP-1 docker
+RELAY-Tech-1 docker
+RELAY-MainHQ-1 docker
+RELAY-Admin-1 docker
+PC12 vpcs
+PC13 vpcs
+
+Node counts:
+docker: 10
+ethernet_switch: 11
+vpcs: 13
+
+Total nodes: 34
+Total links: 42
+Cloud/NAT nodes: []
+PASS: No Cloud or NAT nodes in topology.

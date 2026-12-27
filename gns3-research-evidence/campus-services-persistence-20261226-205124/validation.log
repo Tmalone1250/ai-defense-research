@@ -1,0 +1,16 @@
+=== PRE-RESTART STATE ===
+bfb1eb70cc14c75c542daebf675047a20c0d4db199e24e69615831ca9f13bdf4 2026-12-27T01:17:13.83719557Z
+
+STOP SRV-DNS-DHCP-1 in GNS3.
+Do not start it again yet.
+Press ENTER when stopped: PASS: Server stopped.
+
+START SRV-DNS-DHCP-1 in GNS3.
+Press ENTER when started: === POST-RESTART STATE ===
+bfb1eb70cc14c75c542daebf675047a20c0d4db199e24e69615831ca9f13bdf4 2026-12-27T02:51:52.015428261Z
+PASS: Restart confirmed.
+=== LEASE PERSISTENCE ===
+PASS: DHCP lease assignments persisted.
+=== POST-RESTART DNS ===
+PASS: DNS operational.
+Evidence saved to: gns3-research-evidence/campus-services-persistence-20261226-205124
