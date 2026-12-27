@@ -128,6 +128,7 @@ verification evidence and the approved cutover procedure.
 ## Phase 5D lookup ACL candidate
 
 The [Phase 5D server candidate](phase5d/) derives from the Phase 5C image
-and adds a restricted POSIX lookup ACL. The client uses its own image.
+and adds a restricted POSIX lookup ACL. The live campus uses the Phase 5D
+server image and a separate GNS3 client image.
 See the [Phase 5D runbook](../../docs/labs/LAB-GNS3-phase5d.md) for the
-service identity, isolated verification, deployment gate, and rollback.
+service identity, isolated and live verification, deployment, and rollback.

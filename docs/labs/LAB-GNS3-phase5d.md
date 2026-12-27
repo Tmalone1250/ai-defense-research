@@ -23,11 +23,11 @@ left as documented. Each employee bound successfully,
 could read their own entry, and was denied peer and group reads and
 password hash visibility. Anonymous entry searches returned no entries.
 
-The Phase 5C saved password files have a trailing newline included in the
-active credential. The byte-exact files authenticate via OpenLDAP's
+At baseline, the Phase 5C saved password files contained a trailing
+newline as part of the then-active credential. The byte-exact files authenticate via OpenLDAP's
 password-file interface. A terminal password prompt treats the newline as
-the end of input. Interactive login with these existing accounts requires
-a separately coordinated reset to terminal-enterable passwords.
+the end of input. The live cutover reset the three employee passwords to
+terminal-enterable values and verified that the old credentials were rejected.
 
 ## Isolated evidence
 
@@ -64,32 +64,78 @@ The isolated rollback removed the service entry and reopened the same
 volume on Phase 5C. All 18 original UUIDs and three employee credentials
 still worked. The existing Phase 5C regression also passed its Phase 5B
 migration and image-only rollback, and the live backup checksum
-manifests verified. No campus cutover, routed PAM test of the new client,
-or GNS3 project-volume persistence test of the new client has taken place.
+manifests verified. The live results below were verified separately.
 
-## Campus integration gate
+## Controlled live cutover
 
-The restored campus still runs Phase 5C. The Linux client and directory
-candidate have been built on Amaterasu. The live LDAP server, switch
-configuration, project wiring and addressing retain their Phase 5C
-configuration. No address has been assigned to the proposed client.
+The controlled cutover on 2026-12-27 deployed the validated implementation
+at `cd2be2fb20762f2ad946f28a3761f993671163b5`. SRV-LDAP-1 runs
+`ag-campus-identity:0.5.0-phase5d` at `192.168.100.21/24` on its
+original node and database bind mount. CLI-LINUX-1 runs
+`ag-linux-client:0.5.0-phase5d` at `192.168.10.23/24`, through
+`192.168.10.1` and campus DNS `192.168.100.20`. Its only adapter is
+connected to SW-Security Ethernet3, an access port in VLAN 10. The
+[GNS3 inventory](../../gns3-research-evidence/phase5d-live-20261227.json)
+records 36 started nodes, 44 links, and 19 DN/UUID pairs. All 35 original
+node IDs, all 43 original links, and all 18 original DN/UUID pairs were
+retained. The only added directory entry is
+`cn=linux-nss,ou=Services,dc=ag,dc=test`.
 
-The proposed node is `CLI-LINUX-1` on SW-Security Ethernet3 as an access
-port in VLAN 10. Ethernet3 is unconnected and currently configured for
-VLAN 1, as are the other spare department switch ports. The installed
-GNS3 Ethernet switch handler reapplies settings to connected ports
-during a port-map update. The static OpenLDAP ACL change also requires
-recreating and restarting SRV-LDAP-1. Apply these changes together during
-a campus maintenance window. After confirming the new port mapping,
-enroll the client using a conflict-checked campus address and validate
-routed NSS and PAM to SRV-LDAP-1.
+### GNS3 credential remediation
+
+An earlier diagnostic printed the localhost API password. GNS3 2.2.64
+loads the HTTP authentication settings from `gns3_server.conf`. The
+replacement was generated locally, written atomically to that file with
+mode 0600, and used only for localhost authentication. The running
+controller did not apply the change by live reload. A graceful restart
+activated it and temporarily stopped the campus nodes. After the restart,
+the replacement authenticated to the controller and its Docker compute,
+and both the old value and an unauthenticated request received HTTP 401.
+The 35-node campus was then restarted and its Phase 5C baseline rechecked.
+[GNS3 server configuration documentation](https://docs.gns3.com/docs/using-gns3/administration/gns3-server-configuration-file)
+
+The audit checked the old literal and its HTTP Basic encoding without
+printing either value. It found no matches in 764 repository worktree
+files, 715 local Git objects, 773 Phase 5D temporary or generated files,
+or six GNS3 settings and log files. The old value appeared in two
+available same-day Codex transcripts. The audit did not cover remote
+archives or transcript copies outside local access.
+
+### Live acceptance and observed impact
+
+| Check | Observed result |
+|---|---|
+| Attachment | Ethernet3 was free and initially on VLAN 1. The candidate address was outside the DHCP pool, absent from checked configuration and lease files, and unanswered by three ARP probes. The VLAN update preserved all existing link endpoints. PC5 reached its gateway and the intranet IP through the preexisting switch ports. |
+| Routing and services | All 12 expected FULL OSPF observations returned. MainHQ, Admin, and Tech resolved LDAP and the intranet through campus DNS and received intranet HTTP 200. PC12 and PC13 acquired the expected 12-hour DHCP leases. |
+| Client transport | Campus DNS resolved `ldap.ag.test` from the client, and LDAPS verified the CA and hostname. TCP 389 was refused. The client published no Docker ports. |
+| NSS, PAM, and filesystem | All three employees resolved with the UID, GID, and departmental group shown above. Actual routed PAM logins reached employee shells. Each could write as the expected UID into its own mode-0700 home and had no sudo command or write access to `/etc`. An incorrect password was rejected. |
+| ACLs | The lookup identity returned exactly the allowlisted identity/group attributes. Its password-hash reads, writes, and proxy authorization were denied. Employees could read their own records and were denied peer/group reads, password hash visibility, and writes. Retired Phase 5C passwords were rejected. |
+| Restarts | After a GNS3 restart of the client, all three homes retained their test files. The identity service restarted with the runtime TLS bundle, all 19 UUIDs persisted, and all three routed PAM logins passed again. |
+
+The first attempt rolled back when the PC5 hostname probe timed out.
+Phase 5C, the original topology, the original 18 UUIDs, and the original
+employee credentials were verified afterward. PC5's existing static
+startup configuration provides an address and gateway without DNS.
+Rechecking PC5 by IP confirmed connectivity. The retry used that IP
+probe and verified campus DNS from the relays and the client. No PC5
+configuration was changed.
+
+The successful attempt measured 3.9 seconds from the LDAP stop request
+to the restored LDAPS listener and resolver, and 3.6 seconds for the
+persistence-check restart. The client was stopped once for the home
+persistence check. The total controller-restart outage and any transient
+packet loss during the switch port update were not independently timed.
 
 ## Deployment and rollback
 
 Build the two candidates and pass the isolated suite before changing the
 campus. Follow the Phase 5C runbook to save a new private directory backup
 and confirm the current image, tag, node ID, database mount and UUIDs.
-Retain both existing rollback images. Arrange an LDAP maintenance window
+Verify the checkpoint manifest and test an offline restore before changing
+the live directory. Record the original node IDs, links, Security switch
+port mapping, and all 18 directory UUIDs. The successful attempt used
+`~/.local/share/ag-campus-identity/backups/pre-phase5d.1dsn5iz1`. Retain
+both existing rollback images. Arrange an LDAP maintenance window
 for applying the server ACL candidate. Use the existing identity node and
 database. After stopping SRV-LDAP-1, advance the existing tag with
 `docker tag ag-campus-identity:0.5.0-phase5d ag-campus-identity:0.5.0-dev`.
@@ -118,10 +164,19 @@ Expect 19 entries and compare the original 18 DN/UUID pairs. The new
 The locked placeholder in the LDIF cannot authenticate until provisioned.
 Check that the new identity can read the POSIX allowlist in People and
 Groups and receives a denial on password reads, writes and proxy
-authorization. Recheck employee authentication and their original ACLs.
+authorization. Recheck employee authentication and their original ACLs. Coordinate the
+three lab password resets with the cutover. Use a distinct 64-character
+hex password per employee. Store each in a separate mode-0600 file under
+the private mode-0700 credential directory, with no newline, whitespace
+or other delimiters. Use `ldappasswd -Q -Y EXTERNAL -H ldapi:/// -T FILE DN`
+through root LDAPI. Stream each password into a temporary mode-0600 tmpfs
+file inside the LDAP container and remove the file immediately after
+use. Keep credentials out of arguments, environment variables, logs and
+Git. Read them from the private provisioning directory for the terminal
+login checks.
 
-For the client, attach one adapter to an unused port in an existing
-department VLAN. Keep current links and addresses. Check the VLAN
+For the client, attach one adapter to the verified unused department port.
+For this deployment it was SW-Security Ethernet3 in VLAN 10. Keep current links and addresses. Check the VLAN
 assignment, configured addresses, lease inventory and a duplicate-address
 probe before setting a static address. An existing DHCP pool is also
 suitable if the node supports it. Set the campus gateway and DNS on the
@@ -134,11 +189,41 @@ For client rollback, stop or remove only the added node and its link.
 Retain the home volume if its contents are needed. Restore the unused
 switch port setting if deployment changed it. Remove the lookup credential
 from its private provisioning location after it is retired. For server
-rollback, delete only the added service entry over local LDAPI if returning
-to the original 18-entry inventory. Stop SRV-LDAP-1 and restore its image mapping with
+rollback, choose whether to retain the current employee passwords or restore
+the original directory and credentials using the procedures below. Stop SRV-LDAP-1 and restore its image mapping with
 `docker tag ag-campus-identity:0.5.0-phase5c ag-campus-identity:0.5.0-dev`.
 Restore the original GNS3 start command
 `/usr/local/sbin/start-ldap --require-existing` to recreate its backing
 container. Verify it binds the same directory. Restart, reload TLS and
 compare the original UUIDs and employee access again. The [Phase 5C runbook](LAB-GNS3-phase5c.md) still
 covers Phase 5B image and directory restoration.
+
+
+### Rollback after the employee password reset
+
+Stop on a mismatch in original IDs and links, UUIDs, service connectivity,
+TLS, ACLs, PAM, home persistence, or post-restart authentication. Archive
+client homes with numeric ownership before removing the client node.
+Restore Ethernet3 to its original VLAN 1 access configuration and verify
+the original 35 nodes and 43 links.
+
+Choose the rollback according to the directory state that must be retained:
+
+- To return to the exact pre-cutover service and passwords, stop the LDAP
+  node, verify the fresh checkpoint manifest, and restore the full
+  `directory.ldif` into a separate staging directory. Check the staged
+  export against the checkpoint, set the Phase 5C initialization marker
+  `ag-campus-identity-v0.5.0-phase5c`, then swap the verified staging
+  directory into the original bind-mount path. Keep the displaced directory
+  separately. Recreate the backing container with Phase 5C, reload TLS,
+  compare all 18 UUIDs, and verify the original password files byte for
+  byte through LDAPS. The cutover password files no longer apply after
+  this rollback. This is the rollback used on the first live attempt.
+- To retain the current employee passwords while returning to Phase 5C,
+  take a new private export, remove only the lookup entry with root LDAPI,
+  and perform the image rollback with the live data mount intact. Verify
+  the same 18 UUIDs and the current employee credentials. This path was
+  tested in isolation.
+
+The GNS3 API credential rotation is independent of directory rollback.
+The former API credential stays retired.

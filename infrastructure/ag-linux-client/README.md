@@ -22,6 +22,14 @@ offline-password support. An LDAP outage prevents new employee logins. An
 existing process retains its kernel UID and GIDs and may keep using its
 local home, while new NSS lookups can fail.
 
+## Live campus placement
+
+`CLI-LINUX-1` connects to SW-Security Ethernet3 in VLAN 10. GNS3 applies
+its static configuration on restart. The address is `192.168.10.23/24`,
+the gateway is `192.168.10.1`, and the resolver is `192.168.100.20`.
+The Phase 5D campus cutover verified routed employee login and persistent
+home ownership. See the runbook for service restarts and rollback.
+
 ## Runtime provisioning
 
 Use a dedicated employee-network interface and the campus DNS resolver
