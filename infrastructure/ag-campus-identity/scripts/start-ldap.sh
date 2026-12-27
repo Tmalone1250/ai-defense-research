@@ -9,6 +9,7 @@ STATE_FILE="$DB_DIR/.initialized"
 RUNTIME=/dev/shm/ag-identity
 SOCKET=ldapi:///
 SLAPD_PID=
+EVIDENCE_PID=
 REQUIRE_EXISTING=0
 
 fail() {
@@ -21,10 +22,26 @@ cleanup() {
         kill "$SLAPD_PID" 2>/dev/null || :
         wait "$SLAPD_PID" 2>/dev/null || :
     fi
+    if [ -n "$EVIDENCE_PID" ]; then
+        wait "$EVIDENCE_PID" 2>/dev/null || :
+        rm -f "$RUNTIME/evidence.fifo"
+    fi
 }
 
 start_slapd() {
-    slapd -f "$CONFIG" -h "$1" -u openldap -g openldap -d 0 &
+    filter=/usr/local/share/ag-identity/ldap-events.awk
+    if [ "$1" = "$SOCKET ldaps:///" ] && [ -f "$filter" ]; then
+        # Never write slapd's unfiltered operation stream to Docker logs.
+        mkfifo "$RUNTIME/evidence.fifo"
+        generation=$(cat /proc/sys/kernel/random/uuid)
+        TZ=UTC awk -v generation="$generation" -f "$filter" \
+            < "$RUNTIME/evidence.fifo" > "$RUNTIME/ldap-events.tsv" &
+        EVIDENCE_PID=$!
+        slapd -f "$CONFIG" -h "$1" -u openldap -g openldap -d 256 \
+            > "$RUNTIME/evidence.fifo" 2>&1 &
+    else
+        slapd -f "$CONFIG" -h "$1" -u openldap -g openldap -d 0 &
+    fi
     SLAPD_PID=$!
 }
 

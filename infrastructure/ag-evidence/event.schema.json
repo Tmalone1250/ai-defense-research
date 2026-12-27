@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ag:identity-evidence:1",
+  "title": "Alchemy Guild authentication and endpoint evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "event_type", "observed_at", "provenance", "network", "directory", "authentication", "correlation", "evidence_refs"],
+  "properties": {
+    "schema_version": {"const": "ag.identity-evidence/1"},
+    "event_id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "event_type": {"enum": ["ldap_capture_start", "ldap_capture_limit", "ldap_connection_open", "ldap_connection_close", "ldap_bind", "pam_auth_success", "pam_auth_failure", "pam_local_denied", "pam_open_session", "pam_close_session"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "instance_id", "connection_id", "operation_id", "session_id"],
+      "properties": {
+        "source": {"enum": ["openldap", "linux_pam"]},
+        "instance_id": {"type": "string", "format": "uuid"},
+        "connection_id": {"$ref": "#/$defs/nullableString"},
+        "operation_id": {"$ref": "#/$defs/nullableString"},
+        "session_id": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "network": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_ip", "endpoint", "association", "candidates"],
+      "properties": {
+        "source_ip": {"$ref": "#/$defs/nullableString"},
+        "endpoint": {"$ref": "#/$defs/nullableString"},
+        "association": {"enum": ["supported", "ambiguous", "unresolved", null]},
+        "candidates": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "directory": {
+      "type": "object", "additionalProperties": false,
+      "required": ["attempted_name", "principal_type", "authenticated_principal", "mapping"],
+      "properties": {
+        "attempted_name": {"$ref": "#/$defs/nullableString"},
+        "principal_type": {"enum": ["employee", "service", null]},
+        "authenticated_principal": {"$ref": "#/$defs/nullableString"},
+        "mapping": {
+          "type": ["object", "null"], "additionalProperties": false,
+          "required": ["uid", "gid", "group", "observed_at"],
+          "properties": {
+            "uid": {"type": ["integer", "null"]},
+            "gid": {"type": ["integer", "null"]},
+            "group": {"$ref": "#/$defs/nullableString"},
+            "observed_at": {"type": ["string", "null"], "format": "date-time"}
+          }
+        }
+      }
+    },
+    "authentication": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mechanism", "outcome", "result_code"],
+      "properties": {
+        "mechanism": {"enum": ["ldap_simple", "ldap_sasl", "pam_ldap", null]},
+        "outcome": {"enum": ["success", "failure", null]},
+        "result_code": {"type": ["integer", "null"]}
+      }
+    },
+    "correlation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "reason", "event_ids"],
+      "properties": {
+        "status": {"enum": ["confirmed", "supported", "ambiguous", "unresolved"]},
+        "reason": {"type": "string"},
+        "event_ids": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "evidence_refs": {"$ref": "#/$defs/strings"}
+  },
+  "$defs": {
+    "nullableString": {"type": ["string", "null"]},
+    "strings": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  }
+}

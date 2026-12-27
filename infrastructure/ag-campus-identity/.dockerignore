@@ -9,3 +9,6 @@
 !ldif/03-users.ldif
 !scripts/
 !scripts/start-ldap.sh
+!phase5e/
+!phase5e/Dockerfile
+!phase5e/ldap-events.awk
