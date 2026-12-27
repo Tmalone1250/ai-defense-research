@@ -1,10 +1,10 @@
-# LAB-GNS3-001 — Alchemy Guild Campus routed backbone and MainHQ departments
+# LAB-GNS3-001 — Alchemy Guild Campus routed infrastructure and services
 
-**Checkpoint:** 2026-12-26, v0.2.0 (routed backbone and MainHQ departmental expansion). **Result:** MainHQ endpoint connectivity, configuration persistence and post-convergence routing recovery passed; campus services, Admin/Tech departmental expansion, access-control enforcement and full core outage acceptance remain open. The v0.1.0 backbone evidence is retained below.
+**Checkpoint:** 2026-12-26, v0.4.0 (campus departmental routing, DHCP/DNS and intranet). **Result:** functional baseline supported by committed evidence at [66f91b8](https://github.com/Tmalone1250/ai-defense-research/commit/66f91b8444effc32738fa9ef821efe58dfea8a22); full enterprise security and resilience acceptance remain open. Historical v0.1.0 and v0.2.0 checkpoints are retained below. No independent live GNS3 execution was performed for this review.
 
 ## Scope and provenance
 
-Fictional, owned lab on GNS3 2.2.64, five FRRouting 10.3 Docker routers, each with eight Ethernet adapters. The historical [Packet Tracer design](https://github.com/Tmalone1250/network_plus/tree/main/labs/LAB-001-Alchemy-Guild-Campus) is a reference only; all GNS3 evidence resides in this research repository. The original multilayer switching functions are not yet fully migrated. This review uses operator-provided console outputs and committed collection files, not independent execution of the GNS3 project.
+Fictional, owned lab on GNS3 2.2.64, five FRRouting 10.3 Docker routers, each with eight Ethernet adapters. The historical [Packet Tracer design](https://github.com/Tmalone1250/network_plus/tree/main/labs/LAB-001-Alchemy-Guild-Campus) is a reference only; all GNS3 evidence resides in this research repository. The GNS3 design uses dedicated routed department interfaces; it is not an exact migration of the original multilayer switching implementation. This review uses operator-provided console outputs and committed collection files, not independent execution of the GNS3 project.
 
 Image tag: `gns3/frr:latest`; local image ID: `sha256:d2a5e77507d47981ae10a29ca2e03b05053012a0a65e72ce21b9dc3ab7eca89b`. The local image ID is not a registry manifest digest; pin and record an obtainable image before claiming portable reproducibility.
 
@@ -101,10 +101,71 @@ The post-restart endpoint CSV agrees with the console transcripts. The operator 
 
 The 12:27 timeout and subsequent successful run furnish a labeled example distinguishing collection/parser failure from actual reachability failure. Use both as fixtures for future read-only diagnostic agents; do not infer segmentation enforcement or security incidents merely from a missing observation. The endpoint collector reads the local GNS3 project file, uses fixed local Telnet consoles and scoped commands (`show ip` and `ping`); it does not disable API authentication or require sudo. Treat collector execution as a host-side diagnostic capability, not an unrestricted agent shell. The router collector now resolves its output directory relative to its script, but its project UUID and external-drive mount check remain lab-specific.
 
+## v0.3.0-era checkpoint — campus departmental expansion (2026-12-26)
+
+The campus now includes eleven departmental /24 networks on dedicated routed interfaces, all advertised in OSPF area 0 with passive departmental interfaces. This section describes the implemented topology, not a separately verified Git tag.
+
+| Building | Department | VLAN label | Router port | Gateway |
+|---|---|---:|---|---|
+| MainHQ | Security | 10 | eth2 | 192.168.10.1/24 |
+| MainHQ | Marketing | 20 | eth3 | 192.168.20.1/24 |
+| MainHQ | Product | 30 | eth4 | 192.168.30.1/24 |
+| MainHQ | Development | 40 | eth5 | 192.168.40.1/24 |
+| MainHQ | Executive | 50 | eth6 | 192.168.50.1/24 |
+| Admin | HR | 60 | eth2 | 192.168.60.1/24 |
+| Admin | Finance | 70 | eth3 | 192.168.70.1/24 |
+| Admin | Legal | 80 | eth4 | 192.168.80.1/24 |
+| Tech | Engineering | 90 | eth2 | 192.168.90.1/24 |
+| Tech | Data Center | 100 | eth3 | 192.168.100.1/24 |
+| Tech | Research & Development | 110 | eth4 | 192.168.110.1/24 |
+
+- [Router baseline](../../gns3-research-evidence/campus-before-restart-20261226-181526/) and [post-restart snapshot](../../gns3-research-evidence/campus-after-restart-20261226-182202/): all five router StartedAt timestamps changed; all ten corresponding running/saved configuration blob hashes match across captures. All six unique OSPF adjacencies were FULL after restart; the reviewed Admin routing table shows ECMP to HQ and Tech departmental networks.
+- [Endpoint baseline](../../gns3-research-evidence/campus-endpoints-20261226-175559/) and [post-restart matrix](../../gns3-research-evidence/campus-endpoints-after-restart-20261226-182231/): both contain 125/125 PASS (625/625 ICMP replies) across eleven gateway tests, 110 directional interdepartmental tests and four remote loopback tests. This demonstrates post-convergence reachability for PC1–PC11, not policy isolation or downtime measurement.
+
+## v0.4.0 — centralized campus services (2026-12-26)
+
+### Architecture
+
+The final [topology inventory](../../gns3-research-evidence/campus-services-final-20261226-205241/topology-inventory.txt) lists 34 nodes, 42 links, ten Docker nodes (five routers and five service appliances), eleven Ethernet switches and thirteen VPCS endpoints. No Cloud/NAT nodes are listed. This does not by itself prove host-network isolation.
+
+| Service | Address / purpose | Evidence status |
+|---|---|---|
+| DNS/DHCP | 192.168.100.20, dnsmasq; local domain `ag.test` | Implemented |
+| LDAP | 192.168.100.21, `ldap.ag.test` | DNS record only; no LDAP service deployed |
+| Intranet | 192.168.100.22:8080, lab HTTP server | Implemented |
+| MainHQ relay | .2 in VLAN-label networks 10–50 | Implemented |
+| Admin relay | .2 in VLAN-label networks 60–80 | Implemented |
+| Tech relay | .2 in networks 90 and 110; Data Center clients use DHCP directly | Implemented |
+
+The [service image and configuration](../../infrastructure/ag-campus-services/) use dnsmasq with eleven DHCP pools (.100–.199, /24, 12-hour leases), tag-specific .1 default gateways, central DNS and a local domain. Multihomed service appliances are not intended as transit routers: runtime captures show IPv4 and IPv6 forwarding disabled on all five, no published Docker ports and the expected DNS/DHCP/HTTP listeners. DNS is configured without upstream resolvers. The image is locally tagged `ag-campus-services:0.4.0`; portable image digests and least-privilege isolation remain to be verified.
+
+### Evidence and acceptance
+
+| Check | Observed result | Scope / limitation |
+|---|---|---|
+| Temporary DHCP migration | 5/11, then 6/11, then 11/11 PASS | Earlier failures retained; final test validates pool, gateway, DNS, DHCP server, domain, lease duration and hostname reachability for PC1–PC11 |
+| Static configuration restoration | 11/11 PASS in final trial | Original eleven clients restored; do not infer permanent DHCP migration |
+| Post-DHCP endpoint matrix | 125/125 PASS; 625/625 ICMP replies | Original eleven static endpoints; does not include PC12/PC13 |
+| DNS/DHCP server restart | Different StartedAt, same container ID; 13 MAC/IP assignments unchanged; DNS PASS | Server restart only, not full topology or fresh client renewals |
+| Final cross-building service checks | DNS and HTTP PASS from all three relay nodes; intranet logs contain three HTTP 200 responses | Service probes from relays, not HTTP validation from each endpoint |
+| Additional clients | PC12 and PC13 in final inventory; thirteen assignments across eleven subnets | Lease inventory is not proof of current client configuration or successful end-to-end tests |
+
+Evidence index:
+
+- [DHCP migration attempt 1](../../gns3-research-evidence/campus-dhcp-migration-20261226-200025/summary.json), [attempt 2](../../gns3-research-evidence/campus-dhcp-migration-20261226-201003/summary.json), [successful attempt](../../gns3-research-evidence/campus-dhcp-migration-20261226-201930/summary.json), and [DHCP collector](../../gns3-research-evidence/collect-dhcp-evidence.py).
+- [Post-DHCP static connectivity matrix](../../gns3-research-evidence/post-dhcp-migration-20261226-203444/connectivity-summary.csv).
+- [Services persistence validation](../../gns3-research-evidence/campus-services-persistence-20261226-205124/validation.log) and [final appliance/service validation](../../gns3-research-evidence/campus-services-final-20261226-205241/validation.log).
+
+### Research implications
+
+Preserve unsuccessful DHCP attempts and early OSPF/collector failures as negative evidence. They provide candidate labeled fixtures for deterministic checks and later agent evaluation; a collector error is not proof of a network outage, and a DHCP lease or DNS record is not proof of an authenticated identity. The DHCP migration collector temporarily changes client network configuration and restores it; this is an operator-controlled validation tool, not an approved read-only agent capability. No live network agent, authenticated directory, security policy enforcement or autonomous response is validated.
+
 ## Remaining work
 
 - Improve topology label placement to distinguish overlapping links; export a portable GNS3 project after sanitization and capture switch configuration evidence.
 - Record full-core outage snapshots after convergence, prove failed Campus1 loopback reachability and restore all six adjacencies.
 - Investigate the trailing comma in FRR_PROFILE and document a tested corrective change separately.
 - Improve collector portability (project ID parameters, optional external-drive mount check, endpoint test-plan configuration), readiness gates and per-command timestamps; retain early failed capture as a valid negative fixture. Review credentials, sensitive identifiers and logs before publication. No unrestricted Docker or shell access for agents.
-- Migrate Admin and Tech departmental VLANs, switching, hosts and services; implement and verify policy isolation, then integrate scoped telemetry. No real-world infrastructure tests or operational security certification are claimed.
+- Extend the endpoint matrix to PC12/PC13 and explicitly validate client DHCP acquisition/renewal and DNS, with expected state declared for all thirteen clients. Verify combined router/service restart and convergence; the DNS/DHCP service and relays are single points of failure within their respective scopes.
+- Validate host/lab isolation beyond absence of Cloud/NAT and port publishing. Review publicly committed evidence for unnecessary host-specific identifiers without rewriting evidence silently.
+- Proposed next milestone: v0.5.0 identity infrastructure (fictional LDAP directory, authenticated Linux client, time-bounded device/session/lease correlation); see [roadmap](../ROADMAP.md). Follow with policy isolation and scoped telemetry. No real-world infrastructure tests or operational security certification are claimed.
