@@ -217,7 +217,7 @@ def secondary_relay(campus, report):
         report.add(f"{name} static configuration restored", "allow", "passed", True)
 
 
-def identity(campus, checkpoint, report, credentials):
+def identity(campus, checkpoint, report, credentials, *, recheck_sessions=True):
     def uuids():
         values = campus.docker(LDAP, "ldapsearch", "-LLL", "-Q", "-Y", "EXTERNAL", "-H",
                                "ldapi:///", "-b", "dc=ag,dc=test", "(objectClass=*)", "entryUUID")
@@ -261,10 +261,11 @@ def identity(campus, checkpoint, report, credentials):
                 return image, {(m["Source"], m["Destination"]) for m in mounts if m["Type"] == "bind"}, ports
             return profile(raw) == profile((checkpoint / f"{name}.identity").read_text())
         report.check(f"{name} image, persistent bind mounts and unpublished ports", "allow", mounts)
-    for protocol in ("-tls1_2", "-tls1_3"):
-        report.check(f"routed verified LDAPS {protocol}", "allow", lambda: tls(campus, protocol))
+    if recheck_sessions:
+        for protocol in ("-tls1_2", "-tls1_3"):
+            report.check(f"routed verified LDAPS {protocol}", "allow", lambda: tls(campus, protocol))
     if credentials is None:
-        report.add("PAM credentialed sessions", "allow", "unverified", "private credential directory required")
+        report.add("Credentialed identity checks", "allow", "unverified", "private credential directory required")
         return
     suite_path = ROOT.parent / "ag-linux-client/tests/phase5d.py"
     spec = importlib.util.spec_from_file_location("phase5d", suite_path)
@@ -290,11 +291,12 @@ def identity(campus, checkpoint, report, credentials):
             term.expect(pexpect.EOF)
         return True
 
-    for name, expected in USERS.items():
-        report.check(f"routed PAM shell for {name}", "allow",
-                     lambda: login(name, (credentials / name).read_text().rstrip("\n"), expected))
-    report.check("PAM incorrect credential", "deny",
-                 lambda: login("amorgan", secrets.token_hex(32), None))
+    if recheck_sessions:
+        for name, expected in USERS.items():
+            report.check(f"routed PAM shell for {name}", "allow",
+                         lambda: login(name, (credentials / name).read_text().rstrip("\n"), expected))
+        report.check("PAM incorrect credential", "deny",
+                     lambda: login("amorgan", secrets.token_hex(32), None))
 
     base = "dc=ag,dc=test"
 
@@ -393,7 +395,7 @@ def select_probe(zone_id):
     return next(zone for zone in POLICY["zones"] if zone["id"] == zone_id)
 
 
-def failover(campus, checkpoint, report):
+def failover(campus, checkpoint, report, *, path_probes=None):
     def probes(label):
         report.check(f"{label} approved LDAPS", "allow", lambda: tls(campus))
         report.check(f"{label} DNS from Admin", "allow",
@@ -423,7 +425,10 @@ def failover(campus, checkpoint, report):
             else:
                 raise RuntimeError(f"{stopped}: single-core routes did not converge")
             report.add(f"{survivor} single path across all building routers", "allow", "passed", True)
-            probes(f"{survivor} only")
+            if path_probes is None:
+                probes(f"{survivor} only")
+            else:
+                path_probes(survivor, removed)
         finally:
             campus.request(path + "/start", "POST", {})
             campus.wait_ospf(stopped)
@@ -441,6 +446,8 @@ def failover(campus, checkpoint, report):
             return False
 
         report.check(f"{stopped} restart restored ECMP and policy", "allow", restored)
+        if path_probes is not None and report.rows[-1]["result"] != "passed":
+            break
 
 
 def rollback_drill(campus, pki, report):

@@ -172,3 +172,29 @@ simultaneous dual-core failure and portable whole-project restoration
 are outside the tested scope. Version the connection mark and retire
 existing state when a future policy revision revokes a previously allowed
 session. No public listener or host firewall change is required.
+
+## Phase 6F targeted release checks
+
+Run these separately from the original acceptance matrix. The IPv6
+scope adds temporary addresses, exact test routes and permanent neighbor
+entries to three enrolled appliances. It checks the forwarding lookup,
+the denied packet at the router and the listening endpoint, then verifies
+cleanup. Schedule the `paths` scope for a maintenance window. It stops
+and restores one core at a time and verifies fresh connection decisions
+on each remaining path. The continuity scope reads active tables,
+management bindings, identity and home metadata and repeats the narrow
+LDAP ACL reads with existing private credentials.
+
+```sh
+python3 -B "$policy/validate_release.py" ipv6 --checkpoint "$checkpoint" \
+  --output "$private_evidence/ipv6.json"
+python3 -B "$policy/validate_release.py" continuity --checkpoint "$checkpoint" \
+  --credentials "$private_credentials" --output "$private_evidence/continuity.json"
+python3 -B "$policy/validate_release.py" paths --checkpoint "$checkpoint" \
+  --output "$private_evidence/paths.json"
+```
+
+For a desktop attached to the already-running loopback controller,
+open the enrolled campus from **Projects library**. GNS3 reserves direct
+`.gns3` path loading for controllers started with local mode. API
+authentication is independent of that mode.
