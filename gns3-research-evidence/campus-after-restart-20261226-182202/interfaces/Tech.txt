@@ -1,0 +1,17 @@
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.0.3.2/30
+                                        fe80::42:a4ff:fe65:5500/64
+eth1            up      default         10.0.3.6/30
+                                        fe80::42:a4ff:fe65:5501/64
+eth2            up      default         192.168.90.1/24
+                                        fe80::42:a4ff:fe65:5502/64
+eth3            up      default         192.168.100.1/24
+                                        fe80::42:a4ff:fe65:5503/64
+eth4            up      default         192.168.110.1/24
+                                        fe80::42:a4ff:fe65:5504/64
+eth5            up      default         fe80::42:a4ff:fe65:5505/64
+eth6            up      default         fe80::42:a4ff:fe65:5506/64
+eth7            up      default         fe80::42:a4ff:fe65:5507/64
+lo              up      default         10.4.4.4/32
+
