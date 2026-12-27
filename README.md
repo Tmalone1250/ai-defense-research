@@ -6,7 +6,7 @@ Independent research into resource-efficient, evidence-grounded and policy-bound
 
 - **LAB-DAI-000 — orchestration baseline:** completed as a functional smoke test. A Raspberry Pi 4 (2 GB RAM, Debian 12 ARM64) runs n8n in Docker Compose with persistent SQLite storage. The editor is bound to loopback and accessed from an Ubuntu workstation through an SSH local port forward over a private overlay network.
 - Gemini API connectivity and basic chat inference were demonstrated; two user-supplied SOC triage outputs were reviewed. No live network monitoring, tool-calling, automated remediation or multi-agent coordination has been validated.
-- **GNS3 migration:** routed backbone implemented in GNS3 using FRRouting 10.3 Docker nodes; operator console evidence shows five routers, six FULL OSPF adjacencies, five loopbacks, ECMP, and a successful Tech uplink failure/recovery exercise. Full five-node container restart persistence and converged routing recovery verified from committed before/after snapshots; early startup connectivity failure is retained as negative evidence. **MainHQ v0.2.0:** five departmental subnets and five VPCS endpoints implemented; all 29 endpoint tests (145/145 ICMP replies) and four backbone tests (20/20 replies) passed before and after the verified five-router restart. Automated endpoint and router collectors and raw evidence are archived. Complete core-outage verification, project portability, Admin/Tech departments, security enforcement and telemetry integration remain pending.
+- **LAB-GNS3-001 — campus v0.4.0:** functional routed campus and service baseline at [commit 66f91b8](https://github.com/Tmalone1250/ai-defense-research/commit/66f91b8444effc32738fa9ef821efe58dfea8a22). Five FRRouting 10.3 routers, six FULL OSPF adjacencies, ECMP, eleven departmental /24 networks, and 13 VPCS endpoints in the final 34-node / 42-link inventory. All 125 endpoint tests (625/625 ICMP replies) passed before and after the verified five-router restart, and again after temporary DHCP testing and static restoration, covering the original 11 endpoints. Central dnsmasq DHCP/DNS, three relay appliances and a local intranet are implemented; final temporary DHCP tests passed 11/11 and static restoration passed 11/11. Thirteen MAC/IP assignments persisted through a verified DNS/DHCP server restart. All three relay appliances passed DNS and HTTP checks. PC12/PC13 have lease records but are outside the original endpoint test matrix. Full core outage acceptance, combined infrastructure restart, portable project export, identity services, access-control enforcement and telemetry remain pending. This is a committed-evidence review, not independent live execution.
 - **System-prompt experiment:** proposed. Compare role-specific prompts against the existing baseline on identical synthetic cases.
 - **Cyber wargames:** future, strictly isolated simulations with synthetic or explicitly authorized data and no access to external targets.
 
@@ -18,7 +18,7 @@ Independent research into resource-efficient, evidence-grounded and policy-bound
 ## Documentation
 
 - [LAB-DAI-000 and initial SOC analysis](docs/labs/LAB-DAI-000.md)
-- [LAB-GNS3-001 — campus backbone and MainHQ v0.2.0 checkpoint](docs/labs/LAB-GNS3-001.md)
+- [LAB-GNS3-001 — campus infrastructure and services v0.4.0 checkpoint](docs/labs/LAB-GNS3-001.md)
 - [Proposed Tier 1 SOC system prompt](prompts/tier-1-soc-analyst.md)
 - [Research roadmap and governance](docs/ROADMAP.md)
 
