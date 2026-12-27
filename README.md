@@ -2,7 +2,20 @@
 
 Independent research into resource-efficient, evidence-grounded and policy-bounded AI agents for network operations and security. All work is restricted to fictional, owned or explicitly authorized isolated laboratory environments.
 
-## Research status — 2026-12-26
+## v0.5.0 research release candidate — 2026-12-27
+
+Alchemy Guild now runs routed OpenLDAP and Linux PAM authentication
+on the existing GNS3 campus. A read-only collector and deterministic
+correlator separate verified PAM sessions, successful LDAP binds and
+inferred network associations. The release validation passed 125 endpoint
+checks and reproduced live evidence byte for byte. DHCP authentication
+joins and address reuse were tested with sanitized fixtures.
+
+- [Proposed v0.5.0 release notes and reproduction](docs/releases/v0.5.0.md)
+- [v0.5.0 research field note](docs/research/v0.5.0-field-note.md)
+- [Event schema and collector guides](infrastructure/ag-evidence/README.md)
+
+## Research status at the v0.4.0 checkpoint — 2026-12-26
 
 - **LAB-DAI-000 — orchestration baseline:** completed as a functional smoke test. A Raspberry Pi 4 (2 GB RAM, Debian 12 ARM64) runs n8n in Docker Compose with persistent SQLite storage. The editor is bound to loopback and accessed from an Ubuntu workstation through an SSH local port forward over a private overlay network.
 - Gemini API connectivity and basic chat inference were demonstrated; two user-supplied SOC triage outputs were reviewed. No live network monitoring, tool-calling, automated remediation or multi-agent coordination has been validated.
@@ -28,8 +41,8 @@ Maintain the existing initiative identifiers rather than introducing competing I
 
 | ID | Initiative | Current scope |
 |---|---|---|
-| R-001 | Network Intelligence Agent | Planned GNS3 read-only telemetry and topology correlation |
-| R-002 | AI Network Anomaly Detection | Planned baselines and controlled anomaly datasets |
+| R-001 | Network Intelligence Agent | GNS3 read-only identity and endpoint evidence collected and replayed |
+| R-002 | AI Network Anomaly Detection | Network and authentication baselines available for future controlled anomaly studies |
 | R-003 | AI-Assisted Security Operations | Preliminary synthetic triage smoke test; formal evaluation planned |
 | R-004 | Cyber Threat Intelligence Agents | Planned public-advisory enrichment |
 | R-005 | Agentic Network Defense Framework | Infrastructure baseline available; coordinated agents and policy enforcement planned |

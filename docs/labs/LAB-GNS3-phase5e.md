@@ -1,5 +1,9 @@
 # Phase 5E identity and network evidence correlation
 
+The [Phase 5F release checks](../releases/v0.5.0.md) independently repeated
+live PAM and evidence replay, isolated rollback and fixture validation.
+The results below document the Phase 5E deployment itself.
+
 ## Live result
 
 Phase 5E was verified on 2026-12-27 from the Phase 5D checkpoint

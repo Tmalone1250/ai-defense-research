@@ -1,5 +1,10 @@
 # LAB-GNS3-001 — Alchemy Guild Campus routed infrastructure and services
 
+**Successor checkpoint.** The [v0.5.0 release candidate](../releases/v0.5.0.md)
+revalidated the 125-check original VPCS matrix on the current campus.
+PC12 and PC13 were checked separately for existing DHCP configuration and
+intranet reachability. The results below retain the v0.4.0 historical scope.
+
 **Checkpoint:** 2026-12-26, v0.4.0 (campus departmental routing, DHCP/DNS and intranet). **Result:** functional baseline supported by committed evidence at [66f91b8](https://github.com/Tmalone1250/ai-defense-research/commit/66f91b8444effc32738fa9ef821efe58dfea8a22); full enterprise security and resilience acceptance remain open. Historical v0.1.0 and v0.2.0 checkpoints are retained below. No independent live GNS3 execution was performed for this review.
 
 ## Scope and provenance
