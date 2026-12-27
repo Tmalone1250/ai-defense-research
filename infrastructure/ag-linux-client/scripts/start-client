@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+umask 077
+
+runtime=/dev/shm/ag-linux-client
+[ "$(stat -f -c %T /dev/shm)" = tmpfs ]
+install -d -m 0755 "$runtime"
+install -d -m 0755 -o nslcd -g nslcd /run/nslcd
+
+# GNS3 maps Docker volumes into its persistent project directory.
+if [ -d /gns3volumes/home ]; then
+    mountpoint -q /home || mount --bind /gns3volumes/home /home
+fi
+
+echo '[linux-client] Waiting for the runtime CA and lookup credential'
+remaining=120
+until [ -d "$runtime/input" ]; do
+    [ "$remaining" -gt 0 ] || exit 1
+    sleep 1
+    remaining=$((remaining - 1))
+done
+
+password=$(cat "$runtime/input/password")
+case "$password" in
+    *[!0-9a-f]*|'') exit 1 ;;
+esac
+[ "${#password}" -eq 64 ]
+openssl x509 -in "$runtime/input/ca.crt" -noout
+install -m 0644 "$runtime/input/ca.crt" "$runtime/ca.crt"
+cat /usr/local/share/ag-linux-client/nslcd.conf > "$runtime/nslcd.conf"
+printf 'bindpw %s\n' "$password" >> "$runtime/nslcd.conf"
+unset password
+rm "$runtime/input/password" "$runtime/input/ca.crt"
+rmdir "$runtime/input"
+exec /usr/sbin/nslcd -n

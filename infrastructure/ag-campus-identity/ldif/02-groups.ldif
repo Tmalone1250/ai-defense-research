@@ -1,0 +1,69 @@
+
+dn: cn=security,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: security
+gidNumber: 2010
+memberUid: amorgan
+
+dn: cn=marketing,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: marketing
+gidNumber: 2020
+
+dn: cn=product,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: product
+gidNumber: 2030
+
+dn: cn=development,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: development
+gidNumber: 2040
+
+dn: cn=executive,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: executive
+gidNumber: 2050
+
+dn: cn=hr,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: hr
+gidNumber: 2060
+memberUid: jellis
+
+dn: cn=finance,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: finance
+gidNumber: 2070
+
+dn: cn=legal,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: legal
+gidNumber: 2080
+
+dn: cn=engineering,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: engineering
+gidNumber: 2090
+memberUid: creed
+
+dn: cn=datacenter,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: datacenter
+gidNumber: 2100
+
+dn: cn=research,ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: posixGroup
+cn: research
+gidNumber: 2110

@@ -1,0 +1,17 @@
+access to dn.subtree="ou=People,dc=ag,dc=test" attrs=entry,objectClass,uid,uidNumber,gidNumber,cn,gecos,homeDirectory,loginShell
+    by dn.exact="cn=linux-nss,ou=Services,dc=ag,dc=test" read
+    by * break
+
+access to dn.subtree="ou=Groups,dc=ag,dc=test" attrs=entry,objectClass,cn,gidNumber,memberUid
+    by dn.exact="cn=linux-nss,ou=Services,dc=ag,dc=test" read
+    by * break
+
+access to dn.exact="cn=linux-nss,ou=Services,dc=ag,dc=test" attrs=entry
+    by anonymous auth
+    by * break
+
+# Password auth still uses the Phase 5C anonymous auth rule. The service
+# identity receives no other privileges, including self reads.
+access to *
+    by dn.exact="cn=linux-nss,ou=Services,dc=ag,dc=test" none
+    by * break

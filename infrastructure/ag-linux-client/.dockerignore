@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!configs
+!configs/login.pam
+!configs/nslcd.conf
+!scripts
+!scripts/start-client
+!phase5e/
+!phase5e/Dockerfile
+!phase5e/login.pam
+!phase5e/pam-event
+!phase5e/start-evidence-client

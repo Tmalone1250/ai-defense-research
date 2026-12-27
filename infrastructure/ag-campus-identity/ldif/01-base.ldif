@@ -1,0 +1,22 @@
+
+dn: dc=ag,dc=test
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+o: Alchemy Guild
+dc: ag
+
+dn: ou=People,dc=ag,dc=test
+objectClass: top
+objectClass: organizationalUnit
+ou: People
+
+dn: ou=Groups,dc=ag,dc=test
+objectClass: top
+objectClass: organizationalUnit
+ou: Groups
+
+dn: ou=Services,dc=ag,dc=test
+objectClass: top
+objectClass: organizationalUnit
+ou: Services

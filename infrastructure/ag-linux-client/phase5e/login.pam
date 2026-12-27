@@ -1,0 +1,13 @@
+# Preserve local-user rejection and LDAP-only authentication.
+auth    [success=ignore perm_denied=2 default=die] pam_localuser.so
+auth    optional pam_exec.so quiet quiet_log /usr/local/sbin/pam-event local_denied
+auth    requisite pam_deny.so
+auth    [success=2 default=ignore] pam_ldap.so minimum_uid=10000
+auth    optional pam_exec.so quiet quiet_log /usr/local/sbin/pam-event auth_failure
+auth    requisite pam_deny.so
+auth    optional pam_exec.so quiet quiet_log /usr/local/sbin/pam-event auth_success
+auth    required pam_permit.so
+account required pam_ldap.so minimum_uid=10000
+password requisite pam_deny.so
+session requisite pam_mkhomedir.so umask=0077
+session optional pam_exec.so quiet quiet_log /usr/local/sbin/pam-event session

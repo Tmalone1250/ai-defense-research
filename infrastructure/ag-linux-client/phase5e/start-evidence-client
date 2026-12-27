@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+umask 077
+[ "$(stat -f -c %T /dev/shm)" = tmpfs ]
+runtime=/dev/shm/ag-pam-evidence
+install -d -m 0700 "$runtime"
+cat /proc/sys/kernel/random/uuid > "$runtime/generation"
+: > "$runtime/pam-events.tsv"
+exec /usr/local/sbin/start-client

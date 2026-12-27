@@ -1,0 +1,42 @@
+
+dn: uid=amorgan,ou=People,dc=ag,dc=test
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Alex Morgan
+givenName: Alex
+sn: Morgan
+uid: amorgan
+uidNumber: 10001
+gidNumber: 2010
+homeDirectory: /home/amorgan
+loginShell: /bin/bash
+mail: amorgan@ag.test
+
+dn: uid=jellis,ou=People,dc=ag,dc=test
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Jordan Ellis
+givenName: Jordan
+sn: Ellis
+uid: jellis
+uidNumber: 10002
+gidNumber: 2060
+homeDirectory: /home/jellis
+loginShell: /bin/bash
+mail: jellis@ag.test
+
+dn: uid=creed,ou=People,dc=ag,dc=test
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Casey Reed
+givenName: Casey
+sn: Reed
+uid: creed
+uidNumber: 10003
+gidNumber: 2090
+homeDirectory: /home/creed
+loginShell: /bin/bash
+mail: creed@ag.test

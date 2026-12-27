@@ -1,0 +1,30 @@
+#!/bin/sh
+# This hook neither requests PAM's authentication token nor reads stdin.
+set -eu
+umask 077
+PATH=/usr/bin:/bin
+LC_ALL=C
+export PATH LC_ALL
+[ "${PAM_SERVICE:-}" = login ] || exit 0
+case "${PAM_TYPE:-}:${1:-}" in
+    auth:local_denied|auth:auth_failure|auth:auth_success) event=$1 ;;
+    open_session:session|close_session:session) event=$PAM_TYPE ;;
+    *) exit 0 ;;
+esac
+user=${PAM_USER:-}
+if [ "${#user}" -gt 32 ] || ! printf '%s\n' "$user" | grep -Eq '^[a-z][a-z0-9_.-]*$'; then
+    user=-
+fi
+runtime=/dev/shm/ag-pam-evidence
+[ -f "$runtime/generation" ] || exit 0
+generation=$(cat "$runtime/generation")
+parent=$(cat "/proc/$PPID/stat")
+start=$(printf '%s\n' "${parent##*) }" | cut -d ' ' -f 20)
+case "$start" in ''|*[!0-9]*) exit 0 ;; esac
+stamp=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
+(
+    flock -x 9
+    size=$(stat -c %s "$runtime/pam-events.tsv")
+    [ "$size" -lt 1048576 ] || exit 0
+    printf '%s\t%s\t%s\t%s:%s\t%s\n'         "$stamp" "$generation" "$event" "$PPID" "$start" "$user" >> "$runtime/pam-events.tsv"
+) 9>"$runtime/write.lock"

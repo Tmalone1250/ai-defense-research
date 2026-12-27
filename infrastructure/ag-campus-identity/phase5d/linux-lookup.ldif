@@ -1,0 +1,5 @@
+dn: cn=linux-nss,ou=Services,dc=ag,dc=test
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: linux-nss
+userPassword: {CRYPT}!

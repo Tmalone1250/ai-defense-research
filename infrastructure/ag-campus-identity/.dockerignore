@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!configs/
+!configs/slapd-bootstrap.conf
+!configs/slapd-tls.conf
+!ldif/
+!ldif/01-base.ldif
+!ldif/02-groups.ldif
+!ldif/03-users.ldif
+!scripts/
+!scripts/start-ldap.sh
+!phase5e/
+!phase5e/Dockerfile
+!phase5e/ldap-events.awk

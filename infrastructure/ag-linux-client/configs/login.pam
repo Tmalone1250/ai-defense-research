@@ -1,0 +1,7 @@
+# Dedicated client console. Local system identities remain available to libc.
+auth    [success=ignore perm_denied=1 default=die] pam_localuser.so
+auth    requisite pam_deny.so
+auth    required pam_ldap.so minimum_uid=10000
+account required pam_ldap.so minimum_uid=10000
+password requisite pam_deny.so
+session required pam_mkhomedir.so umask=0077

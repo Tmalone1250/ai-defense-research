@@ -1,0 +1,67 @@
+{
+  "pam_endpoint": "workstation-a",
+  "directory": {
+    "amorgan": {
+      "uid": 10001,
+      "gid": 2010,
+      "group": "security",
+      "observed_at": "2026-01-01T00:00:00Z",
+      "ref": "fixture:directory:amorgan"
+    },
+    "jellis": {
+      "uid": 10002,
+      "gid": 2060,
+      "group": "hr",
+      "observed_at": "2026-01-01T00:00:00Z",
+      "ref": "fixture:directory:jellis"
+    },
+    "creed": {
+      "uid": 10003,
+      "gid": 2090,
+      "group": "engineering",
+      "observed_at": "2026-01-01T00:00:00Z",
+      "ref": "fixture:directory:creed"
+    }
+  },
+  "clock": {
+    "status": "verified",
+    "max_pair_error_seconds": 0.1,
+    "ref": "fixture:clock",
+    "valid_from": "2026-01-01T00:00:00Z",
+    "valid_until": "2026-01-01T00:00:40Z"
+  },
+  "assignments": [
+    {
+      "ip": "192.0.2.23",
+      "endpoint": "workstation-a",
+      "basis": "static",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2026-01-01T00:00:40Z",
+      "ref": "fixture:static"
+    },
+    {
+      "ip": "192.0.2.50",
+      "endpoint": "dhcp-device-a",
+      "basis": "dhcp",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2026-01-01T00:00:10Z",
+      "ref": "fixture:lease-a"
+    },
+    {
+      "ip": "192.0.2.50",
+      "endpoint": "dhcp-device-b",
+      "basis": "dhcp",
+      "valid_from": "2026-01-01T00:00:10Z",
+      "valid_until": "2026-01-01T00:00:20Z",
+      "ref": "fixture:lease-b"
+    },
+    {
+      "ip": "192.0.2.50",
+      "endpoint": "dhcp-conflict",
+      "basis": "dhcp",
+      "valid_from": "2026-01-01T00:00:15Z",
+      "valid_until": "2026-01-01T00:00:20Z",
+      "ref": "fixture:conflict"
+    }
+  ]
+}

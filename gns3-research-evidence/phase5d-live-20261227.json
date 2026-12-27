@@ -1,0 +1,949 @@
+{
+  "date": "2026-12-27",
+  "project_id": "361faef2-c723-4e5d-926b-b1f211ad9c9e",
+  "validated_implementation": "cd2be2fb20762f2ad946f28a3761f993671163b5",
+  "checkpoint": "pre-phase5d.1dsn5iz1",
+  "client_ipv4": "192.168.10.23/24",
+  "client_vlan": 10,
+  "nodes": {
+    "Admin": {
+      "node_id": "8b0e7a21-5d34-4651-9062-5287af14d975",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "CLI-LINUX-1": {
+      "node_id": "b6f4bcb5-0cd6-461f-a8d2-97cd3b8d6384",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "Campus1": {
+      "node_id": "1bf8b22c-1b9f-44f7-a55d-3b2d2659fac5",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "Campus2": {
+      "node_id": "32aa3e05-8bea-4eb4-892b-5aae93bfe99b",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "MainHQ": {
+      "node_id": "3fe9ef14-4697-442e-b9c5-360014bed8b7",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "PC1": {
+      "node_id": "d57a3a0d-ec16-476a-84b0-f95ea543992f",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC10": {
+      "node_id": "4c49f652-a0d9-4f57-b5af-43ccd63558b8",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC11": {
+      "node_id": "5c313c55-8793-4074-b54c-914baea0adfb",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC12": {
+      "node_id": "d84ce821-6316-4f90-a11b-fa158ba933f6",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC13": {
+      "node_id": "efb93cb5-6290-4ce0-9979-dcf1d15f9a2b",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC2": {
+      "node_id": "d4073573-8398-4643-ac86-d846105c4159",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC3": {
+      "node_id": "928b42df-b993-4ab2-a25c-bb5863f88ae6",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC4": {
+      "node_id": "727e0ed4-4861-4f8c-b758-d43325c9941b",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC5": {
+      "node_id": "35ab9590-e71a-4d2f-b986-5be9a0c5c51e",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC6": {
+      "node_id": "84a50298-9601-48dd-b19f-51e70a6c0f2f",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC7": {
+      "node_id": "039c0a10-5b1b-469b-8cb7-47a8389a93a7",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC8": {
+      "node_id": "f7adc195-45bb-483b-bc3a-a89d878fb304",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "PC9": {
+      "node_id": "2017f4bb-f888-47b6-8fde-b5f89f7be619",
+      "node_type": "vpcs",
+      "status": "started"
+    },
+    "RELAY-Admin-1": {
+      "node_id": "04ec7029-f4f1-4ec4-9ef4-5e485d28e4c7",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "RELAY-MainHQ-1": {
+      "node_id": "86c20ce3-0a40-47dc-be9b-2f9d6eeda43f",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "RELAY-Tech-1": {
+      "node_id": "a53f7f82-33db-4f4c-929b-fde7edeffebe",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "SRV-DNS-DHCP-1": {
+      "node_id": "af8a562d-056b-4fa7-8317-257b5047cc92",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "SRV-Intranet-1": {
+      "node_id": "6dfa44bb-6cc3-4829-9d29-b2393850b9d4",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "SRV-LDAP-1": {
+      "node_id": "e910319d-a339-4fe8-b5c8-cabe9f15856f",
+      "node_type": "docker",
+      "status": "started"
+    },
+    "SW-DataCenter": {
+      "node_id": "d2ca5334-62c2-46e9-844e-1c8b539f21ed",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-Development": {
+      "node_id": "0da8e062-47dd-4fca-8e86-8725bd6a27e2",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-Engineering": {
+      "node_id": "47a682eb-2fc7-41dc-b4ef-9dc731422a8f",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-Executive": {
+      "node_id": "73b98bbe-5839-4bb2-b4ab-956c904fd4e8",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-Finance": {
+      "node_id": "d93b37e4-de9a-45eb-b136-ef487bb9ec35",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-HR": {
+      "node_id": "8d6f2734-9c74-4aea-aff7-f3ca0ba615c2",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-Legal": {
+      "node_id": "5d5c43a8-c10e-45f6-9c97-13d7188aeb15",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-Marketing": {
+      "node_id": "ec91f9eb-855e-4fda-810a-6979228be352",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-Product": {
+      "node_id": "52ac9ece-545a-4d0f-af6c-a9121b95baa9",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-RD": {
+      "node_id": "07821f89-f912-4a6f-b331-405c8d1ca9da",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "SW-Security": {
+      "node_id": "56fa421d-3f06-480f-8515-1b772ca05a94",
+      "node_type": "ethernet_switch",
+      "status": "started"
+    },
+    "Tech": {
+      "node_id": "58a46555-07df-4fd1-a67a-082a3686365b",
+      "node_type": "docker",
+      "status": "started"
+    }
+  },
+  "links": [
+    {
+      "link_id": "000a5015-8ee0-4779-9994-e45a06624129",
+      "endpoints": [
+        {
+          "node": "SW-Development",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "MainHQ",
+          "adapter": 5,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "0230f611-0147-4ca2-bef6-2590184fdd73",
+      "endpoints": [
+        {
+          "node": "SW-Legal",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "Admin",
+          "adapter": 4,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "08482241-16e1-4033-b552-a4770ca4a9ca",
+      "endpoints": [
+        {
+          "node": "MainHQ",
+          "adapter": 3,
+          "port": 0
+        },
+        {
+          "node": "SW-Marketing",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "0b602fd0-f0eb-4b07-a5a2-5086b6c1618f",
+      "endpoints": [
+        {
+          "node": "RELAY-MainHQ-1",
+          "adapter": 1,
+          "port": 0
+        },
+        {
+          "node": "SW-Marketing",
+          "adapter": 0,
+          "port": 2
+        }
+      ]
+    },
+    {
+      "link_id": "21fb233c-5c02-4985-870f-fc481bf09a80",
+      "endpoints": [
+        {
+          "node": "SW-HR",
+          "adapter": 0,
+          "port": 3
+        },
+        {
+          "node": "PC13",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "240ea1e3-664b-401b-b334-b50bcdac68ff",
+      "endpoints": [
+        {
+          "node": "SW-RD",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "Tech",
+          "adapter": 4,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "31801b36-32ad-4ff0-bd37-9db571aa7686",
+      "endpoints": [
+        {
+          "node": "Tech",
+          "adapter": 3,
+          "port": 0
+        },
+        {
+          "node": "SW-DataCenter",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "356ede07-9ef0-4d04-bf8b-5084393376ee",
+      "endpoints": [
+        {
+          "node": "RELAY-Admin-1",
+          "adapter": 2,
+          "port": 0
+        },
+        {
+          "node": "SW-Legal",
+          "adapter": 0,
+          "port": 2
+        }
+      ]
+    },
+    {
+      "link_id": "3a2693c3-2efc-42f0-9d49-c4ba86241d63",
+      "endpoints": [
+        {
+          "node": "PC9",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "SW-Engineering",
+          "adapter": 0,
+          "port": 1
+        }
+      ]
+    },
+    {
+      "link_id": "3a4fcf1b-7bed-4b9e-866c-afa1258b8e14",
+      "endpoints": [
+        {
+          "node": "Campus2",
+          "adapter": 1,
+          "port": 0
+        },
+        {
+          "node": "Admin",
+          "adapter": 1,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "41789e2b-7f4c-43cb-9eaf-efb7044b9abb",
+      "endpoints": [
+        {
+          "node": "PC10",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "SW-DataCenter",
+          "adapter": 0,
+          "port": 1
+        }
+      ]
+    },
+    {
+      "link_id": "418c007e-5a07-486f-9e34-a636f16b0599",
+      "endpoints": [
+        {
+          "node": "MainHQ",
+          "adapter": 4,
+          "port": 0
+        },
+        {
+          "node": "SW-Product",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "42d7b3d4-1da4-4bc4-a470-5d4efd1d521e",
+      "endpoints": [
+        {
+          "node": "Campus2",
+          "adapter": 2,
+          "port": 0
+        },
+        {
+          "node": "Tech",
+          "adapter": 1,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "446fc811-eb88-4a9d-b812-7863123ea9ff",
+      "endpoints": [
+        {
+          "node": "Campus2",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "MainHQ",
+          "adapter": 1,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "44c9518c-eb45-4bfe-b6f2-1dfb58ee8e58",
+      "endpoints": [
+        {
+          "node": "RELAY-Admin-1",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "SW-HR",
+          "adapter": 0,
+          "port": 2
+        }
+      ]
+    },
+    {
+      "link_id": "46839f73-a894-4f22-b3b7-6f7e0d314b2c",
+      "endpoints": [
+        {
+          "node": "Campus1",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "MainHQ",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "5514da2d-36ad-4555-a0d0-f45f0f0c3dde",
+      "endpoints": [
+        {
+          "node": "SW-Development",
+          "adapter": 0,
+          "port": 2
+        },
+        {
+          "node": "RELAY-MainHQ-1",
+          "adapter": 3,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "59478148-3396-4beb-b7a8-874e5e77fcb0",
+      "endpoints": [
+        {
+          "node": "SW-Development",
+          "adapter": 0,
+          "port": 1
+        },
+        {
+          "node": "PC2",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "5b861001-54ae-4697-8cad-f8b0c14936f8",
+      "endpoints": [
+        {
+          "node": "Admin",
+          "adapter": 3,
+          "port": 0
+        },
+        {
+          "node": "SW-Finance",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "6214d783-1d48-484a-8c88-3c04ce7cfb49",
+      "endpoints": [
+        {
+          "node": "PC5",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "SW-Security",
+          "adapter": 0,
+          "port": 1
+        }
+      ]
+    },
+    {
+      "link_id": "6859a5e8-74d6-4ebb-aa75-1ff1c08eeb4d",
+      "endpoints": [
+        {
+          "node": "SRV-DNS-DHCP-1",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "SW-DataCenter",
+          "adapter": 0,
+          "port": 2
+        }
+      ]
+    },
+    {
+      "link_id": "6ced9dff-d29e-482b-bd04-bd2284335b51",
+      "endpoints": [
+        {
+          "node": "MainHQ",
+          "adapter": 6,
+          "port": 0
+        },
+        {
+          "node": "SW-Executive",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "6d1a7cae-111f-4a4a-b45c-9b4ac0be1ab6",
+      "endpoints": [
+        {
+          "node": "PC7",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "SW-Finance",
+          "adapter": 0,
+          "port": 1
+        }
+      ]
+    },
+    {
+      "link_id": "6d56d081-0f34-4a4e-88c8-a022336ce7ee",
+      "endpoints": [
+        {
+          "node": "PC4",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "SW-Marketing",
+          "adapter": 0,
+          "port": 1
+        }
+      ]
+    },
+    {
+      "link_id": "6f8177aa-16df-458c-9f70-4ec11b18d61a",
+      "endpoints": [
+        {
+          "node": "SW-Engineering",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "Tech",
+          "adapter": 2,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "78a20a19-48d5-4172-a230-58087b5ebfb1",
+      "endpoints": [
+        {
+          "node": "SW-Product",
+          "adapter": 0,
+          "port": 2
+        },
+        {
+          "node": "RELAY-MainHQ-1",
+          "adapter": 2,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "804a85eb-9bce-4ec5-9ab9-05b6ce80fad4",
+      "endpoints": [
+        {
+          "node": "SW-RD",
+          "adapter": 0,
+          "port": 1
+        },
+        {
+          "node": "PC11",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "805979a3-2676-4ff0-a831-6c0057c04e10",
+      "endpoints": [
+        {
+          "node": "Admin",
+          "adapter": 2,
+          "port": 0
+        },
+        {
+          "node": "SW-HR",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "80aff705-3409-43d8-aa03-650be3c16a82",
+      "endpoints": [
+        {
+          "node": "RELAY-Admin-1",
+          "adapter": 1,
+          "port": 0
+        },
+        {
+          "node": "SW-Finance",
+          "adapter": 0,
+          "port": 2
+        }
+      ]
+    },
+    {
+      "link_id": "a132627d-28fb-409e-9b88-ce9d6fa6321c",
+      "endpoints": [
+        {
+          "node": "SW-RD",
+          "adapter": 0,
+          "port": 2
+        },
+        {
+          "node": "RELAY-Tech-1",
+          "adapter": 1,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "b27b412c-275d-4446-83b7-5b5a41b11875",
+      "endpoints": [
+        {
+          "node": "SW-Security",
+          "adapter": 0,
+          "port": 3
+        },
+        {
+          "node": "CLI-LINUX-1",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "b767ac9c-4a82-4839-b335-694e04699920",
+      "endpoints": [
+        {
+          "node": "MainHQ",
+          "adapter": 2,
+          "port": 0
+        },
+        {
+          "node": "SW-Security",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "b830b0d0-ee78-4ece-b425-e1e42747fbbe",
+      "endpoints": [
+        {
+          "node": "Campus1",
+          "adapter": 1,
+          "port": 0
+        },
+        {
+          "node": "Admin",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "c658a84c-6e98-4141-a312-91b5ec70e3bd",
+      "endpoints": [
+        {
+          "node": "PC6",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "SW-HR",
+          "adapter": 0,
+          "port": 1
+        }
+      ]
+    },
+    {
+      "link_id": "df1c4445-b5fd-4ec0-b457-d5569056bce3",
+      "endpoints": [
+        {
+          "node": "SW-Engineering",
+          "adapter": 0,
+          "port": 2
+        },
+        {
+          "node": "RELAY-Tech-1",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "e3a48ce4-6f15-4233-a94d-e2f3ed806fa6",
+      "endpoints": [
+        {
+          "node": "SW-Executive",
+          "adapter": 0,
+          "port": 2
+        },
+        {
+          "node": "RELAY-MainHQ-1",
+          "adapter": 4,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "e793dc67-1f6c-4f3c-bbb0-f75ce6ab400a",
+      "endpoints": [
+        {
+          "node": "Campus1",
+          "adapter": 2,
+          "port": 0
+        },
+        {
+          "node": "Tech",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "ec731cf7-3abc-434d-bf82-5460d4d849ec",
+      "endpoints": [
+        {
+          "node": "SW-Executive",
+          "adapter": 0,
+          "port": 1
+        },
+        {
+          "node": "PC1",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "f2d6a413-4e5c-45af-a47a-f301c6d576f1",
+      "endpoints": [
+        {
+          "node": "SW-Security",
+          "adapter": 0,
+          "port": 2
+        },
+        {
+          "node": "RELAY-MainHQ-1",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "f5fbcce5-4a33-4927-9287-4c3453237397",
+      "endpoints": [
+        {
+          "node": "SRV-Intranet-1",
+          "adapter": 0,
+          "port": 0
+        },
+        {
+          "node": "SW-DataCenter",
+          "adapter": 0,
+          "port": 3
+        }
+      ]
+    },
+    {
+      "link_id": "f8ea6139-bd4c-447f-9c86-3f445b5d6d06",
+      "endpoints": [
+        {
+          "node": "SW-DataCenter",
+          "adapter": 0,
+          "port": 4
+        },
+        {
+          "node": "PC12",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "f98e8e58-bd26-41c6-9432-f4fa5f54d3c4",
+      "endpoints": [
+        {
+          "node": "SW-Legal",
+          "adapter": 0,
+          "port": 1
+        },
+        {
+          "node": "PC8",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "fb3767a1-6efb-4c60-adba-f5fa7a18a36c",
+      "endpoints": [
+        {
+          "node": "SW-Product",
+          "adapter": 0,
+          "port": 1
+        },
+        {
+          "node": "PC3",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    },
+    {
+      "link_id": "ff0ff8ec-7a88-4d44-9203-3847b597dbbd",
+      "endpoints": [
+        {
+          "node": "SW-DataCenter",
+          "adapter": 0,
+          "port": 5
+        },
+        {
+          "node": "SRV-LDAP-1",
+          "adapter": 0,
+          "port": 0
+        }
+      ]
+    }
+  ],
+  "directory_entries": [
+    {
+      "dn": "cn=datacenter,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37ff89d2-9658-1041-9263-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=development,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37fa2848-9658-1041-925d-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=engineering,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37fe9cde-9658-1041-9262-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=executive,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37faffd4-9658-1041-925e-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=finance,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37fcb28e-9658-1041-9260-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=hr,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37fbdbe8-9658-1041-925f-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=legal,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37fdbd3c-9658-1041-9261-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=linux-nss,ou=Services,dc=ag,dc=test",
+      "entry_uuid": "22a61972-966a-1041-8a2a-ab79d2d45329",
+      "present_before_cutover": false
+    },
+    {
+      "dn": "cn=marketing,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37f78e1c-9658-1041-925b-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=product,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37f8f5cc-9658-1041-925c-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=research,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "3800ae20-9658-1041-9264-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "cn=security,ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "37f5e92c-9658-1041-925a-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "dc=ag,dc=test",
+      "entry_uuid": "e8cbd742-9645-1041-8b5b-45632c297d40",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "ou=Groups,dc=ag,dc=test",
+      "entry_uuid": "e8cc611c-9645-1041-8b5d-45632c297d40",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "ou=People,dc=ag,dc=test",
+      "entry_uuid": "e8cc19be-9645-1041-8b5c-45632c297d40",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "ou=Services,dc=ag,dc=test",
+      "entry_uuid": "e8cc85b6-9645-1041-8b5e-45632c297d40",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "uid=amorgan,ou=People,dc=ag,dc=test",
+      "entry_uuid": "3801ed08-9658-1041-9265-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "uid=creed,ou=People,dc=ag,dc=test",
+      "entry_uuid": "38040eda-9658-1041-9267-0f7681de93a1",
+      "present_before_cutover": true
+    },
+    {
+      "dn": "uid=jellis,ou=People,dc=ag,dc=test",
+      "entry_uuid": "3802f13a-9658-1041-9266-0f7681de93a1",
+      "present_before_cutover": true
+    }
+  ]
+}
