@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 3 ]; then
+    echo "Usage: $0 CONTAINER CA_CERT LOOKUP_PASSWORD_FILE" >&2
+    exit 2
+fi
+
+# The lookup credential is a 64-character lowercase hex string without a newline.
+# No employee or server key material belongs in this client.
+{
+    cat "$3"
+    cat "$2"
+} | docker exec -i -u 0 "$1" sh -ec '
+    umask 077
+    runtime=/dev/shm/ag-linux-client
+    test "$(stat -f -c %T /dev/shm)" = tmpfs
+    test -d "$runtime"
+    stage=$(mktemp -d "$runtime/upload.XXXXXXXX")
+    trap '\''rm -rf -- "$stage"'\'' EXIT
+    dd bs=1 count=64 of="$stage/password" status=none
+    test "$(wc -c < "$stage/password")" -eq 64
+    LC_ALL=C grep -Eq "^[0-9a-f]{64}$" "$stage/password"
+    cat > "$stage/ca.crt"
+    openssl x509 -in "$stage/ca.crt" -noout
+    flock "$runtime/upload.lock" sh -ec '\''
+        test ! -e "$1/input" && test ! -e "$1/nslcd.conf"
+        mv -T "$2" "$1/input"
+    '\'' lock "$runtime" "$stage"
+'

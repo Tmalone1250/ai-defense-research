@@ -124,3 +124,10 @@ Docker containers, a private internal network and an isolated volume. Three
 test passwords are generated in container tmpfs and discarded with the tests.
 See the [Phase 5C deployment runbook](../../docs/labs/LAB-GNS3-phase5c.md) for
 verification evidence and the approved cutover procedure.
+
+## Phase 5D lookup ACL candidate
+
+The [Phase 5D server candidate](phase5d/) derives from the Phase 5C image
+and adds a restricted POSIX lookup ACL. The client uses its own image.
+See the [Phase 5D runbook](../../docs/labs/LAB-GNS3-phase5d.md) for the
+service identity, isolated verification, deployment gate, and rollback.

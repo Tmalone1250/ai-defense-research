@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!configs
+!configs/login.pam
+!configs/nslcd.conf
+!scripts
+!scripts/start-client
