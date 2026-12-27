@@ -76,14 +76,14 @@ Node restart timestamp:
   of /etc/resolv.conf.
 - Resolver configuration survived the tested node restart.
 
-## Current Security Boundaries
+## Phase 5B Security Boundaries
 
 - LDAP uses the local Unix domain socket only.
 - TCP ports 389 and 636 remain disabled.
 - No administrator or employee passwords are stored in source.
 - No external AI access is enabled.
 
-## Limitations
+## Phase 5B Limitations
 
 TLS, employee authentication, departmental group provisioning,
 Linux client integration, complete GNS3 node recreation, and
@@ -92,3 +92,35 @@ portable project restoration remain unvalidated.
 Full campus regression testing remains scheduled for Phase 5F.
 
 All activity is restricted to the authorized simulated lab.
+
+## Phase 5C isolated candidate
+
+Build from this directory with the legacy builder.
+
+```sh
+DOCKER_BUILDKIT=0 docker build -t ag-campus-identity:0.5.0-phase5c .
+```
+
+Startup waits up to 120 seconds for the runtime TLS bundle. The host helper
+streams the CA certificate, server certificate, and server key over Docker's
+local exec channel. The appliance stores them on container tmpfs and validates
+the certificate chain, hostname, and key match before opening the database.
+Load the bundle after every container start. The helper requires host PKI read
+access and Docker access. The root CA private key stays in the host PKI store.
+
+A fresh volume receives the base structure, departmental groups and fictional
+users. The candidate upgrades a recognized Phase 5B volume over local LDAPI
+before opening port 636. The migration adds missing entries and retains existing
+ones, including UUIDs and credentials. The startup marker records completion
+so subsequent starts preserve local administrative changes. LDAPI with root
+SASL EXTERNAL remains the administration path. TCP 389 stays closed.
+
+```sh
+tests/phase5c.sh "$HOME/.local/share/ag-campus-pki" /private/backup/directory.ldif
+```
+
+Use only a Phase 5B export for this regression harness. It creates temporary
+Docker containers, a private internal network and an isolated volume. Three
+test passwords are generated in container tmpfs and discarded with the tests.
+See the [Phase 5C deployment runbook](../../docs/labs/LAB-GNS3-phase5c.md) for
+verification evidence and the approved cutover procedure.
