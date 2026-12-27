@@ -2,16 +2,16 @@
 
 Independent research into resource-efficient, evidence-grounded and policy-bounded AI agents for network operations and security. All work is restricted to fictional, owned or explicitly authorized isolated laboratory environments.
 
-## v0.5.0 research release candidate — 2026-12-27
+## v0.5.0 research release — 2026-12-27
 
 Alchemy Guild now runs routed OpenLDAP and Linux PAM authentication
 on the existing GNS3 campus. A read-only collector and deterministic
 correlator separate verified PAM sessions, successful LDAP binds and
 inferred network associations. The release validation passed 125 endpoint
-checks and reproduced live evidence byte for byte. DHCP authentication
+checks (625/625 ICMP replies) and reproduced a 32-event live capture byte for byte. The campus consists of 36 nodes and 44 links; all 19 directory UUIDs were preserved. DHCP authentication
 joins and address reuse were tested with sanitized fixtures.
 
-- [Proposed v0.5.0 release notes and reproduction](docs/releases/v0.5.0.md)
+- [v0.5.0 release notes and reproduction](docs/releases/v0.5.0.md)
 - [v0.5.0 research field note](docs/research/v0.5.0-field-note.md)
 - [Event schema and collector guides](infrastructure/ag-evidence/README.md)
 
