@@ -1,5 +1,37 @@
 # Phase 5C identity service cutover
 
+## Live result
+
+Phase 5C went live on 2026-12-27 on the existing `SRV-LDAP-1` node. The
+deployed source commit is `b08326dbedb3465e064dcb3bbffbfd8493b3e61b`. The
+image is `ag-campus-identity:0.5.0-phase5c` with ID
+`sha256:c5ffc584eaed65b083346def5fdff1c6430f7210de12ecc48b29aa20d1031b4d`.
+The existing GNS3 image tag points to that candidate. No Docker ports are
+published, and the node has only the campus interface and loopback.
+
+| Check | Live result |
+|---|---|
+| Directory | All four Phase 5B DN/UUID pairs preserved. All 18 resulting DN/UUID pairs persisted across restart. |
+| Network | `192.168.100.21/24` via `192.168.100.1`. Campus resolver `192.168.100.20` persisted across restart after it was reapplied at container recreation. |
+| Transport | MainHQ, Admin, and Tech verified TCP 636, TLS 1.2 and 1.3, CA trust and hostname. TLS 1.0 and 1.1, the wrong hostname, and TCP 389 were rejected. |
+| Authentication and ACLs | All three employee binds passed, including one representative bind per campus segment. Own-entry reads passed. Anonymous, peer, and group searches, password attribute reads, and employee modification were denied as configured. Root administered the directory over LDAPI. |
+| TLS restart gate | Missing material kept TCP 389 and 636 closed. A deliberately invalid server key caused startup to exit. The documented runtime reload restored LDAPS, and all three employee passwords still authenticated. |
+| v0.4.0 services | Routed DNS and intranet HTTP 200 passed before and after cutover from all three segments. DHCP server and relay listeners remained active, and three direct DHCPINFORM transactions returned the expected gateway, DNS, and domain without allocating leases. |
+
+The first attempt rolled back after an overly strict gateway output check.
+The GNS3 API required an empty string to clear the start command. After
+confirming Phase 5B was back on its original image with the four original
+entry UUIDs and only LDAPI, the corrected check passed on the retry. The
+private pre-cutover checkpoint is
+`~/.local/share/ag-campus-identity/backups/pre-cutover.X3pm4D3Y`.
+The original rollback archive and backup remain available.
+
+Each node start requires TLS reloading. Docker container recreation can
+require reapplying the identity node's resolver configuration. The DHCP
+regression used existing relay network paths and tested server responses
+without a fresh client lease acquisition through each relay. Linux client
+enrollment remains Phase 5D work.
+
 ## Verified backup
 
 The live Phase 5B node is `SRV-LDAP-1` (`e910319d-a339-4fe8-b5c8-cabe9f15856f`)
@@ -32,10 +64,8 @@ authentication passed, including Argon2i v19 with 65536 KiB, three iterations
 and parallelism one. The ACL checks covered anonymous access, own and peer
 records, password attribute visibility, group access and unauthorized writes.
 
-The campus cutover, routed client checks, resolver behavior after GNS3
-container recreation and Linux client enrollment require separate live
-verification. Reloading the TLS bundle after a restart requires host Docker
-and PKI access. The current server certificate expires on 2027-03-27 UTC.
+Reloading the TLS bundle after a restart requires host Docker and PKI access.
+The current server certificate expires on 2027-03-27 UTC.
 
 ## Live deployment after explicit approval
 
@@ -137,7 +167,9 @@ only during the approved cutover.
    it from the verified archive with `docker load -i "$backup/rollback-image.tar"`.
    Run `docker tag "$rollback" "$current"`.
 2. For an image-only rollback, preserve the current database mount. In GNS3
-   clear **Start command** back to its original blank value and apply. Confirm
+   clear **Start command** back to its original blank value and apply. If using
+   the local controller API, send an empty string for `properties.start_command`
+   because the controller omits null fields. Confirm
    the backing container uses the Phase 5B image ID and the original project
    bind mount before starting it. Phase 5B serves the retained data over LDAPI.
 3. If recovery requires the pre-cutover directory contents, keep the node
@@ -169,3 +201,5 @@ only during the approved cutover.
    unavailable. Keep the campus project definition, node ID and links in place.
 4. Start only the identity node. Verify the base entry UUID and original
    DN/UUID pairs over root LDAPI and confirm neither TCP 389 nor 636 is listening.
+   Reapply the campus resolver inside the identity container if the
+   replacement container did not inherit it.
