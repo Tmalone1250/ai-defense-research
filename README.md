@@ -14,6 +14,7 @@ joins and address reuse were tested with sanitized fixtures.
 - [v0.5.0 release notes and reproduction](docs/releases/v0.5.0.md)
 - [v0.5.0 research field note](docs/research/v0.5.0-field-note.md)
 - [Event schema and collector guides](infrastructure/ag-evidence/README.md)
+- [v0.6.0 security policy acceptance](docs/releases/v0.6.0.md) · [Operations and evidence runbook](infrastructure/ag-security-policy/README.md)
 
 ## Research status at the v0.4.0 checkpoint — 2026-12-26
 

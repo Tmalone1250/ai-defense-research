@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ag:security-policy-evidence:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_type", "event_id", "observed_at", "provenance", "network", "policy", "evidence_refs"],
+  "properties": {
+    "schema_version": {"const": "ag.security-policy-evidence/1"},
+    "event_type": {"const": "policy_decision"},
+    "event_id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "device", "timestamp_source"],
+      "properties": {
+        "source": {"const": "nftables_nflog"},
+        "device": {"enum": ["MainHQ", "Admin", "Tech", "Campus1", "Campus2", "SRV-LDAP-1"]},
+        "timestamp_source": {"enum": ["kernel", "collector"]}
+      }
+    },
+    "network": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_ip", "destination_ip", "source_port", "destination_port", "protocol", "ingress_interface", "egress_interface", "source_zone", "destination_zone", "ingress_zone", "egress_zone"],
+      "properties": {
+        "source_ip": {"$ref": "#/$defs/address"},
+        "destination_ip": {"$ref": "#/$defs/address"},
+        "source_port": {"$ref": "#/$defs/port"},
+        "destination_port": {"$ref": "#/$defs/port"},
+        "protocol": {"type": "string"},
+        "ingress_interface": {"$ref": "#/$defs/nullable"},
+        "egress_interface": {"$ref": "#/$defs/nullable"},
+        "source_zone": {"$ref": "#/$defs/nullable"},
+        "destination_zone": {"$ref": "#/$defs/nullable"},
+        "ingress_zone": {"$ref": "#/$defs/nullable"},
+        "egress_zone": {"$ref": "#/$defs/nullable"}
+      }
+    },
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rule_id", "decision"],
+      "properties": {
+        "rule_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,30}$"},
+        "decision": {"enum": ["allow", "deny"]}
+      }
+    },
+    "evidence_refs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  },
+  "$defs": {
+    "nullable": {"type": ["string", "null"]},
+    "port": {"type": ["integer", "null"], "minimum": 0, "maximum": 65535},
+    "address": {"anyOf": [{"type": "string", "format": "ipv4"}, {"type": "string", "format": "ipv6"}]}
+  }
+}
