@@ -1,0 +1,17 @@
+add table inet ag_telemetry_guard
+delete table inet ag_telemetry_guard
+table inet ag_telemetry_guard {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iifname "lo" accept
+        meta nfproto ipv6 counter drop
+        iifname "eth0" ip saddr 192.168.10.23 ip daddr 192.168.100.23 tcp dport 8400 ct state established accept
+        iifname "eth0" ip saddr 192.168.10.23 ip daddr 192.168.100.23 tcp dport 8400 ct state new tcp flags & (fin | syn | rst | ack) == syn counter accept
+        meta nfproto ipv4 ct direction reply ct state { established, related } accept
+        counter drop
+    }
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        counter drop
+    }
+}

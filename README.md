@@ -9,8 +9,10 @@ firewall decisions and counters, OpenLDAP/PAM identity events, DHCP/DNS
 observations, and OSPF/routing state into persistent, bounded SQLite
 storage (`ag-telemetry:0.7.0`). A versioned envelope (`ag.telemetry-envelope/1`)
 separates source and ingestion timestamps and preserves epistemic
-distinctions. Separate ingest and read-only Bearer tokens protect the
-API, and v0.6.0 firewall policy restricts access to `CLI-LINUX-1`.
+distinctions. Lab-PKI TLS 1.2+, separate ingest and read-only Bearer
+tokens, appliance `nftables` ingress filtering, and v0.6.0 firewall
+policy restrict access to `CLI-LINUX-1`, while a host-side
+`systemd --user` timer runs bounded periodic collection.
 
 - [v0.7.0 release notes](docs/releases/v0.7.0.md) · [Research field note](docs/research/v0.7.0-field-note.md) · [Telemetry runbook](infrastructure/ag-telemetry/README.md)
 

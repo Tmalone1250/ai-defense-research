@@ -7,6 +7,7 @@ import hmac
 import json
 import os
 from pathlib import Path
+import ssl
 from urllib.parse import parse_qs, urlparse
 
 from storage import TelemetryStore
@@ -151,12 +152,19 @@ def create_server(
     *,
     max_events: int = 50000,
     retention_days: int = 30,
+    tls_cert: Path | None = None,
+    tls_key: Path | None = None,
 ) -> ThreadingHTTPServer:
     store = TelemetryStore(db_path, max_events=max_events, retention_days=retention_days)
     srv = ThreadingHTTPServer((host, port), TelemetryHandler)
     srv.store = store
     srv.ingest_token = ingest_token
     srv.read_token = read_token
+    if tls_cert and tls_key:
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+        ctx.load_cert_chain(certfile=str(tls_cert), keyfile=str(tls_key))
+        srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
     return srv
 
 
@@ -167,15 +175,23 @@ def main() -> None:
     parser.add_argument("--db", type=Path, default=Path(os.environ.get("AG_TELEMETRY_DB", "/var/lib/ag-telemetry/telemetry.db")))
     parser.add_argument("--ingest-token-file", type=Path, default=Path("/var/lib/ag-telemetry/ingest.token"))
     parser.add_argument("--read-token-file", type=Path, default=Path("/var/lib/ag-telemetry/read.token"))
+    parser.add_argument("--tls-cert", type=Path, default=Path(os.environ.get("AG_TELEMETRY_TLS_CERT", "/var/lib/ag-telemetry/tls/telemetry.crt")))
+    parser.add_argument("--tls-key", type=Path, default=Path(os.environ.get("AG_TELEMETRY_TLS_KEY", "/var/lib/ag-telemetry/tls/telemetry.key")))
+    parser.add_argument("--require-tls", action="store_true", default=os.environ.get("AG_TELEMETRY_REQUIRE_TLS", "0") == "1")
     parser.add_argument("--max-events", type=int, default=int(os.environ.get("AG_TELEMETRY_MAX_EVENTS", "50000")))
     parser.add_argument("--retention-days", type=int, default=int(os.environ.get("AG_TELEMETRY_RETENTION_DAYS", "30")))
     args = parser.parse_args()
 
     ingest_token = load_token("AG_TELEMETRY_INGEST_TOKEN", args.ingest_token_file)
     read_token = load_token("AG_TELEMETRY_READ_TOKEN", args.read_token_file)
+    tls_cert = args.tls_cert if args.tls_cert.exists() else None
+    tls_key = args.tls_key if args.tls_key.exists() else None
+    if args.require_tls and (not tls_cert or not tls_key):
+        raise RuntimeError("TLS is required but certificate/key files are missing")
     srv = create_server(
         args.host, args.port, args.db, ingest_token, read_token,
         max_events=args.max_events, retention_days=args.retention_days,
+        tls_cert=tls_cert, tls_key=tls_key,
     )
     try:
         srv.serve_forever()

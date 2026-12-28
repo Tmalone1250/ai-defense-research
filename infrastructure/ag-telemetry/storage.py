@@ -32,6 +32,7 @@ class TelemetryStore:
         with self._lock, self._conn:
             self._conn.execute("PRAGMA journal_mode=WAL;")
             self._conn.execute("PRAGMA synchronous=NORMAL;")
+            self._conn.execute("PRAGMA journal_size_limit=4194304;")
             self._conn.execute("PRAGMA foreign_keys=ON;")
             self._conn.executescript(
                 """
@@ -201,7 +202,16 @@ class TelemetryStore:
                     (excess,),
                 )
                 deleted += cur.rowcount
+        wal_path = Path(str(self.db_path) + "-wal")
+        wal_bytes = wal_path.stat().st_size if wal_path.exists() else 0
+        if deleted > 0 or wal_bytes > 1048576:
+            self.checkpoint()
         return deleted
+
+    def checkpoint(self) -> tuple[int, int, int]:
+        with self._lock:
+            row = self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE);").fetchone()
+        return (int(row[0]), int(row[1]), int(row[2])) if row else (0, 0, 0)
 
     def query_events(
         self,

@@ -2,7 +2,9 @@
 """Collect and normalize campus security telemetry into ag.telemetry-envelope/1."""
 
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
+import fcntl
 import hashlib
 import json
 import os
@@ -189,12 +191,15 @@ def collect_routing_sources(envelopes: list[dict]) -> None:
 def push_to_appliance(envelopes: list[dict], run_meta: dict, port: int = 8400) -> dict:
     payload = json.dumps({"events": envelopes, "run": run_meta}, sort_keys=True, separators=(",", ":"))
     script = (
-        "import json, os, urllib.request; "
+        "import json, os, ssl, urllib.request; "
         "tok = open('/var/lib/ag-telemetry/ingest.token').read().strip(); "
+        "ca = '/var/lib/ag-telemetry/tls/ca.crt'; "
+        "ctx = ssl.create_default_context(cafile=ca) if os.path.exists(ca) else None; "
+        "scheme = 'https' if ctx else 'http'; "
         "data = os.sys.stdin.read().encode('utf-8'); "
-        f"req = urllib.request.Request('http://127.0.0.1:{port}/api/v1/ingest', data=data, "
+        f"req = urllib.request.Request(f'{{scheme}}://127.0.0.1:{port}/api/v1/ingest', data=data, "
         "headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}, method='POST'); "
-        "resp = urllib.request.urlopen(req, timeout=30); "
+        "resp = urllib.request.urlopen(req, timeout=30, context=ctx); "
         "print(resp.read().decode())"
     )
     res = subprocess.run(
@@ -206,6 +211,50 @@ def push_to_appliance(envelopes: list[dict], run_meta: dict, port: int = 8400) -
         check=True,
     )
     return json.loads(res.stdout)
+
+
+@contextmanager
+def collection_lock(lock_path: Path):
+    lock_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    fp = lock_path.open("a+", encoding="utf-8")
+    try:
+        fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        fp.close()
+        raise RuntimeError("Another collection run is already in progress")
+    try:
+        yield
+    finally:
+        fcntl.flock(fp.fileno(), fcntl.LOCK_UN)
+        fp.close()
+
+
+def reconcile_source_recovery(envelopes: list[dict], state_path: Path) -> None:
+    """Emit collection_recovery for any source that previously failed and is now healthy."""
+    prev_failed = set()
+    if state_path.exists():
+        try:
+            prev_failed = set(json.loads(state_path.read_text(encoding="utf-8")).get("failing", []))
+        except Exception:
+            prev_failed = set()
+
+    current_failed = set()
+    current_ok = set()
+    for env in envelopes:
+        key = f"{env['source']['system']}:{env['source']['device']}"
+        if env["event_type"] == "collection_failure":
+            current_failed.add(key)
+        elif env["category"] != "collector":
+            current_ok.add(key)
+
+    recovered = (prev_failed & current_ok) - current_failed
+    ts = utc_now()
+    for key in sorted(recovered):
+        sys_name, dev_name = key.split(":", 1)
+        envelopes.append(normalize_collection_status(sys_name, dev_name, "recovery", None, ts))
+
+    state_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    state_path.write_text(json.dumps({"failing": sorted(current_failed)}, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def private_path(path: Path) -> Path:
@@ -228,33 +277,36 @@ def main() -> None:
         parser.error("--seconds must be between 0 and 300")
 
     os.umask(0o077)
-    started_at = utc_now()
-    envelopes: list[dict] = []
+    state_dir = Path.home() / ".local/share/ag-campus-telemetry/state"
+    with collection_lock(state_dir / "collect.lock"):
+        started_at = utc_now()
+        envelopes: list[dict] = []
 
-    collect_policy_sources(envelopes)
-    collect_identity_sources(envelopes, args.seconds)
-    collect_network_sources(envelopes)
-    collect_routing_sources(envelopes)
+        collect_policy_sources(envelopes)
+        collect_identity_sources(envelopes, args.seconds)
+        collect_network_sources(envelopes)
+        collect_routing_sources(envelopes)
+        reconcile_source_recovery(envelopes, state_dir / "source_state.json")
 
-    finished_at = utc_now()
-    run_meta = {
-        "run_id": str(uuid.uuid4()),
-        "started_at": started_at,
-        "finished_at": finished_at,
-        "details": {"window_seconds": args.seconds, "total_collected": len(envelopes)},
-    }
+        finished_at = utc_now()
+        run_meta = {
+            "run_id": str(uuid.uuid4()),
+            "started_at": started_at,
+            "finished_at": finished_at,
+            "details": {"window_seconds": args.seconds, "total_collected": len(envelopes)},
+        }
 
-    if args.output:
-        out_dir = private_path(args.output)
-        out_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
-        jsonl = "".join(json.dumps(e, sort_keys=True, separators=(",", ":")) + "\n" for e in envelopes)
-        (out_dir / "envelopes.jsonl").write_text(jsonl, encoding="utf-8")
-        (out_dir / "run.json").write_text(json.dumps(run_meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        if args.output:
+            out_dir = private_path(args.output)
+            out_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+            jsonl = "".join(json.dumps(e, sort_keys=True, separators=(",", ":")) + "\n" for e in envelopes)
+            (out_dir / "envelopes.jsonl").write_text(jsonl, encoding="utf-8")
+            (out_dir / "run.json").write_text(json.dumps(run_meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
-    result = {"collected": len(envelopes), "run_id": run_meta["run_id"]}
-    if args.push:
-        result["ingest"] = push_to_appliance(envelopes, run_meta, port=args.port)
-    print(json.dumps(result, sort_keys=True))
+        result = {"collected": len(envelopes), "run_id": run_meta["run_id"]}
+        if args.push:
+            result["ingest"] = push_to_appliance(envelopes, run_meta, port=args.port)
+        print(json.dumps(result, sort_keys=True))
 
 
 if __name__ == "__main__":

@@ -17,15 +17,19 @@ authenticated HTTP API for the isolated GNS3 campus.
   on a GNS3 persistent volume) with unique `event_id` and `dedupe_key`
   constraints, bounded retention (`AG_TELEMETRY_MAX_EVENTS=50000`,
   `AG_TELEMETRY_RETENTION_DAYS=30`), `collection_runs`, and `source_health`.
-- **API (`server.py`)**: Separate `ingest.token` (`POST /api/v1/ingest`) and
-  `read.token` (`GET /api/v1/health`, `/api/v1/events`, `/api/v1/summary`,
-  `/api/v1/sources`, `/api/v1/failures`, `/api/v1/retention`). Rejects
-  unauthenticated requests (`401`), wrong-role tokens (`403`), and
-  mutating verbs (`405`). Bound inside the isolated GNS3 container with no
-  host port bindings.
-- **Collector (`collect.py`)**: Reuses `ag-evidence` and `ag-security-policy/events.py`
-  to collect from all campus sources, emit `collection_failure` events on
-  per-source errors, and push batches to `SRV-TELEMETRY-1`.
+- **API & Guard (`server.py`, `telemetry-guard.nft`)**: TLS 1.2+ using
+  the lab PKI (`/var/lib/ag-telemetry/tls/`), separate `ingest.token`
+  (`POST /api/v1/ingest`) and `read.token` (`GET /api/v1/health`,
+  `/api/v1/events`, `/api/v1/summary`, `/api/v1/sources`,
+  `/api/v1/failures`, `/api/v1/retention`). Rejects unauthenticated
+  requests (`401`), wrong-role tokens (`403`), and mutating verbs (`405`).
+  Appliance `nftables` (`ag_telemetry_guard`) blocks unauthorized
+  same-subnet access on `192.168.100.0/24`.
+- **Periodic Collector (`collect.py`, `systemd/`)**: Host-side
+  `systemd --user` timer (`ag-telemetry-collect.timer`) runs `collect.py`
+  every 60s with `flock` overlap prevention, 45s timeout, `128M` memory
+  limit, and `collection_recovery` emission without exposing the host
+  Docker socket to `SRV-TELEMETRY-1`.
 
 ## Reproduce and Verify
 

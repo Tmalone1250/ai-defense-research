@@ -5,6 +5,9 @@ from datetime import datetime, timedelta, timezone
 import http.client
 import json
 from pathlib import Path
+import sqlite3
+import ssl
+import subprocess
 import sys
 import tempfile
 import threading
@@ -12,6 +15,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+
+from collect import collection_lock, reconcile_source_recovery
 
 from normalize import (
     normalize_collection_status,
@@ -205,6 +210,69 @@ class TelemetryStoreAndAPITests(unittest.TestCase):
         self.assertEqual(status, 200)
         ldap_src = next(s for s in srcs["sources"] if s["source_key"] == "openldap:SRV-LDAP-1")
         self.assertEqual(ldap_src["last_status"], "failure")
+
+        # 6. WAL checkpoint and age-based retention
+        old_ts = (datetime.now(timezone.utc) - timedelta(days=45)).isoformat().replace("+00:00", "Z")
+        with sqlite3.connect(str(self.db_path)) as conn:
+            conn.execute("UPDATE events SET ingested_at = ? WHERE id = (SELECT MIN(id) FROM events)", (old_ts,))
+        pruned = self.srv.store.prune()
+        self.assertGreaterEqual(pruned, 1)
+        chk = self.srv.store.checkpoint()
+        self.assertEqual(chk[0], 0)
+
+
+class TelemetryTLSAndSchedulerTests(unittest.TestCase):
+    def test_verified_tls_server_and_reject_plaintext(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            key = tmp_path / "srv.key"
+            crt = tmp_path / "srv.crt"
+            subprocess.run(
+                ["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+                 "-keyout", str(key), "-out", str(crt), "-days", "1",
+                 "-subj", "/CN=127.0.0.1", "-addext", "subjectAltName=IP:127.0.0.1"],
+                capture_output=True, check=True,
+            )
+            srv = create_server("127.0.0.1", 0, tmp_path / "t.db", "ing", "rd", tls_cert=crt, tls_key=key)
+            port = srv.server_address[1]
+            t = threading.Thread(target=srv.serve_forever, daemon=True)
+            t.start()
+            try:
+                ctx = ssl.create_default_context(cafile=str(crt))
+                conn = http.client.HTTPSConnection("127.0.0.1", port, context=ctx, timeout=5)
+                conn.request("GET", "/api/v1/health", headers={"Authorization": "Bearer rd"})
+                resp = conn.getresponse()
+                self.assertEqual(resp.status, 200)
+                conn.close()
+
+                plain = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                with self.assertRaises(Exception):
+                    plain.request("GET", "/api/v1/health", headers={"Authorization": "Bearer rd"})
+                    plain.getresponse()
+                plain.close()
+            finally:
+                srv.shutdown()
+                srv.server_close()
+                srv.store.close()
+
+    def test_overlap_prevention_and_failure_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            lock_path = tmp_path / "collect.lock"
+            with collection_lock(lock_path):
+                with self.assertRaises(RuntimeError):
+                    with collection_lock(lock_path):
+                        pass
+
+            state_path = tmp_path / "source_state.json"
+            fail_evs = [normalize_collection_status("dnsmasq_dns", "RELAY-MainHQ-1", "failure", "timeout", "2026-12-28T00:00:00Z")]
+            reconcile_source_recovery(fail_evs, state_path)
+
+            ok_evs = [normalize_dns_observation("RELAY-MainHQ-1", "192.168.100.20", "telemetry.ag.test", ["192.168.100.23"], "2026-12-28T00:01:00Z")]
+            reconcile_source_recovery(ok_evs, state_path)
+            self.assertEqual(len(ok_evs), 2)
+            self.assertEqual(ok_evs[1]["event_type"], "collection_recovery")
+            self.assertEqual(ok_evs[1]["epistemic_class"], "system_status")
 
 
 if __name__ == "__main__":
