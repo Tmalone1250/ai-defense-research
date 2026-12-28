@@ -255,6 +255,17 @@
       "enforce_at_server": "SRV-LDAP-1"
     },
     {
+      "id": "telemetry-api",
+      "sources": [
+        "192.168.10.23"
+      ],
+      "destination": "192.168.100.23",
+      "protocols": [
+        "tcp"
+      ],
+      "port": 8400
+    },
+    {
       "id": "dhcp-renew",
       "sources": "all_departments",
       "destination": "192.168.100.20",

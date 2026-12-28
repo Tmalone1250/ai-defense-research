@@ -1,0 +1,13 @@
+[Unit]
+Description=Alchemy Guild bounded campus telemetry collection
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B %h/ToshibaDrive/TM-Net-Eng/ai-defense-research/infrastructure/ag-telemetry/collect.py --seconds 2 --push
+TimeoutStartSec=45
+MemoryMax=128M
+CPUQuota=25%
+
+[Install]
+WantedBy=default.target
