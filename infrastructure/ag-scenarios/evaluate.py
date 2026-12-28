@@ -92,7 +92,7 @@ def aggregate_metrics(results: list[dict]) -> dict:
     precision = round(tp / (tp + fp), 4) if (tp + fp) else None
     recall = round(tp / (tp + fn), 4) if (tp + fn) else None
     f1 = round(2 * precision * recall / (precision + recall), 4) if (precision and recall) else None
-    all_lat = [x for r in results for x in r["latencies_seconds"]]
+    live_lat = [x for r in results if r.get("mode") == "live" for x in r["latencies_seconds"]]
     completeness = [r["evidence_completeness"] for r in results]
     return {
         "evaluation_unit": "(scenario_execution, rule_id)",
@@ -105,7 +105,8 @@ def aggregate_metrics(results: list[dict]) -> dict:
         "precision": precision,
         "recall": recall,
         "f1_score": f1,
-        "mean_detection_latency_seconds": round(sum(all_lat) / len(all_lat), 3) if all_lat else None,
+        "mean_live_detection_latency_seconds": round(sum(live_lat) / len(live_lat), 3) if live_lat else None,
+        "latency_measurement_mode": "explicitly_triggered_collection",
         "mean_evidence_completeness": round(sum(completeness) / len(completeness), 4) if completeness else None,
     }
 

@@ -53,7 +53,12 @@ def main() -> None:
             json.dumps(rec, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
 
-    summary = {"metrics": aggregate_metrics(scores), "scenarios": runs}
+    summary = {
+        "metrics": aggregate_metrics(scores),
+        "live_metrics": aggregate_metrics([s for s in scores if s["mode"] == "live"]),
+        "fixture_metrics": aggregate_metrics([s for s in scores if s["mode"] == "fixture"]),
+        "scenarios": runs,
+    }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, sort_keys=True))
 
