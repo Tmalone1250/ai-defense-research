@@ -1,0 +1,83 @@
+{
+  "scenario_id": "SCN-008",
+  "description": "Sanitized fixture with ambiguous employee correlation and conflicting DHCP MAC/IP leases.",
+  "envelopes": [
+    {
+      "schema_version": "ag.telemetry-envelope/1",
+      "event_id": "11111111111111111111111111111111",
+      "dedupe_key": "fixture:scn008:ambig:1",
+      "source_timestamp": "2026-12-27T18:00:01Z",
+      "timestamp_source": "source_log",
+      "ingested_at": null,
+      "category": "identity",
+      "event_type": "ldap_bind",
+      "epistemic_class": "inferred_association",
+      "source": {
+        "system": "openldap",
+        "device": "SRV-LDAP-1",
+        "instance_id": "00000000-0000-0000-0000-000000000001",
+        "source_schema": "ag.identity-evidence/1"
+      },
+      "provenance": {
+        "collector": "ag-telemetry-collector/1",
+        "confidence": "ambiguous",
+        "notes": "correlation=ambiguous: two concurrent PAM sessions match window"
+      },
+      "data": {
+        "network": {"source_ip": "192.168.10.105", "endpoint": null, "association": "ambiguous", "candidates": ["dhcp:00:50:79:66:68:01", "dhcp:00:50:79:66:68:02"]},
+        "directory": {"attempted_name": "amorgan", "principal_type": "employee", "authenticated_principal": "amorgan", "mapping": null},
+        "authentication": {"mechanism": "ldap_simple", "outcome": "success", "result_code": 0},
+        "correlation": {"status": "ambiguous", "reason": "multiple candidate endpoints", "event_ids": []}
+      },
+      "evidence_refs": ["fixture:ldap.tsv#1"]
+    },
+    {
+      "schema_version": "ag.telemetry-envelope/1",
+      "event_id": "22222222222222222222222222222222",
+      "dedupe_key": "fixture:scn008:dhcp:1",
+      "source_timestamp": "2026-12-27T18:00:02Z",
+      "timestamp_source": "snapshot",
+      "ingested_at": null,
+      "category": "network",
+      "event_type": "dhcp_lease_observation",
+      "epistemic_class": "observation",
+      "source": {
+        "system": "dnsmasq_dhcp",
+        "device": "SRV-DNS-DHCP-1",
+        "instance_id": null,
+        "source_schema": null
+      },
+      "provenance": {
+        "collector": "ag-telemetry-collector/1",
+        "confidence": "direct",
+        "notes": "Sanitized DHCP lease conflict row 1"
+      },
+      "data": {"mac": "00:50:79:66:68:01", "ip": "192.168.10.105", "hostname": "ws-a", "expires_at": "2026-12-28T06:00:02Z"},
+      "evidence_refs": ["fixture:dhcp.leases#1"]
+    },
+    {
+      "schema_version": "ag.telemetry-envelope/1",
+      "event_id": "33333333333333333333333333333333",
+      "dedupe_key": "fixture:scn008:dhcp:2",
+      "source_timestamp": "2026-12-27T18:00:03Z",
+      "timestamp_source": "snapshot",
+      "ingested_at": null,
+      "category": "network",
+      "event_type": "dhcp_lease_observation",
+      "epistemic_class": "observation",
+      "source": {
+        "system": "dnsmasq_dhcp",
+        "device": "SRV-DNS-DHCP-1",
+        "instance_id": null,
+        "source_schema": null
+      },
+      "provenance": {
+        "collector": "ag-telemetry-collector/1",
+        "confidence": "direct",
+        "notes": "Sanitized DHCP lease conflict row 2"
+      },
+      "data": {"mac": "00:50:79:66:68:02", "ip": "192.168.10.105", "hostname": "ws-b", "expires_at": "2026-12-28T06:00:03Z"},
+      "evidence_refs": ["fixture:dhcp.leases#2"]
+    }
+  ]
+}
