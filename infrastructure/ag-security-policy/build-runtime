@@ -1,0 +1,23 @@
+#!/bin/sh
+# Bundle the installed, distribution-supplied nft and its matching loader.
+set -eu
+umask 077
+src=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+out=$1
+mkdir -p "$out/runtime"
+nft=$(command -v nft)
+ldd "$nft" > "$out/nft-dependencies"
+if grep -q 'not found' "$out/nft-dependencies"; then
+    exit 1
+fi
+loader=$(awk '$1 ~ /^\// { print $1 }' "$out/nft-dependencies")
+[ -n "$loader" ]
+cp -L "$loader" "$out/runtime/loader"
+cp -L "$nft" "$out/runtime/nft"
+awk '$2 == "=>" && $3 ~ /^\// { print $3 }' "$out/nft-dependencies" |
+while IFS= read -r lib; do
+    cp -L "$lib" "$out/runtime/"
+done
+chmod 700 "$out/runtime/loader" "$out/runtime/nft"
+cc -std=c11 -Wall -Wextra -Werror -O2 -static -o "$out/nflog" "$src/nflog.c"
+python3 -B "$src/render.py" "$out"

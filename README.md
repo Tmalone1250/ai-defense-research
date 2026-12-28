@@ -2,6 +2,14 @@
 
 Independent research into resource-efficient, evidence-grounded and policy-bounded AI agents for network operations and security. All work is restricted to fictional, owned or explicitly authorized isolated laboratory environments.
 
+## v0.6.0 research release candidate
+
+v0.6.0 verifies default-deny routing across eleven departments, routed IPv6
+denial, and policy consistency for new connections on either OSPF core.
+Planned v0.7.0 work covers centralized telemetry collection and retention.
+
+- [v0.6.0 security policy acceptance](docs/releases/v0.6.0.md) · [Research field note](docs/research/v0.6.0-field-note.md) · [Operations and evidence runbook](infrastructure/ag-security-policy/README.md)
+
 ## v0.5.0 research release — 2026-12-27
 
 Alchemy Guild now runs routed OpenLDAP and Linux PAM authentication

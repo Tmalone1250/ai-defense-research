@@ -1,0 +1,49 @@
+#!/bin/sh
+set -eu
+
+root=/etc/network/ag-campus-policy
+logs=/dev/shm/ag-campus-policy
+name=$(cat "$root/device")
+[ "$(hostname)" = "$name" ]
+# GNS3 injects TAP interfaces before starting the appliance command.
+[ -r /sys/class/net/eth0/tun_flags ]
+
+nft() {
+    "$root/runtime/loader" --library-path "$root/runtime" "$root/runtime/nft" "$@"
+}
+
+load() {
+    nft -f "$root/policy.nft"
+    umask 077
+    mkdir -p -m 700 "$logs"
+    if [ -f "$logs/ready" ] && [ -s "$logs/pid" ] &&
+       kill -0 "$(cat "$logs/pid")" 2>/dev/null; then
+        return
+    fi
+    rm -f "$logs/ready"
+    "$root/nflog" "$logs" </dev/null >"$logs/collector.log" 2>&1 &
+    collector=$!
+    printf '%s\n' "$collector" > "$logs/pid"
+    for delay in 1 2 3 4 5; do
+        [ ! -f "$logs/ready" ] || return 0
+        kill -0 "$collector" || break
+        sleep 1
+    done
+    echo "NFLOG collector did not become ready on $name" >&2
+    return 1
+}
+
+case "${1:-}" in
+    --check) nft -c -f "$root/policy.nft" ;;
+    --load) load ;;
+    --list) nft -a list table inet ag_campus_policy ;;
+    --router)
+        load
+        exec /usr/lib/frr/docker-start
+        ;;
+    --ldap)
+        load
+        exec /usr/local/sbin/start-ldap --require-existing
+        ;;
+    *) exit 2 ;;
+esac

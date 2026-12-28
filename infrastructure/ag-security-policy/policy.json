@@ -1,0 +1,297 @@
+{
+  "version": "ag.campus-policy/1",
+  "project_id": "361faef2-c723-4e5d-926b-b1f211ad9c9e",
+  "defaults": {
+    "routed_ipv4": "deny",
+    "routed_ipv6": "deny",
+    "router_input": "deny",
+    "department_to_department": "deny",
+    "same_subnet": "outside_router_scope"
+  },
+  "zones": [
+    {
+      "id": "security",
+      "prefix": "192.168.10.0/24",
+      "router": "MainHQ",
+      "interface": "eth2",
+      "gateway": "192.168.10.1",
+      "endpoint": "PC5",
+      "probe_ip": "192.168.10.10",
+      "relay": "192.168.10.2"
+    },
+    {
+      "id": "marketing",
+      "prefix": "192.168.20.0/24",
+      "router": "MainHQ",
+      "interface": "eth3",
+      "gateway": "192.168.20.1",
+      "endpoint": "PC4",
+      "probe_ip": "192.168.20.10",
+      "relay": "192.168.20.2"
+    },
+    {
+      "id": "product",
+      "prefix": "192.168.30.0/24",
+      "router": "MainHQ",
+      "interface": "eth4",
+      "gateway": "192.168.30.1",
+      "endpoint": "PC3",
+      "probe_ip": "192.168.30.10",
+      "relay": "192.168.30.2"
+    },
+    {
+      "id": "development",
+      "prefix": "192.168.40.0/24",
+      "router": "MainHQ",
+      "interface": "eth5",
+      "gateway": "192.168.40.1",
+      "endpoint": "PC2",
+      "probe_ip": "192.168.40.10",
+      "relay": "192.168.40.2"
+    },
+    {
+      "id": "executive",
+      "prefix": "192.168.50.0/24",
+      "router": "MainHQ",
+      "interface": "eth6",
+      "gateway": "192.168.50.1",
+      "endpoint": "PC1",
+      "probe_ip": "192.168.50.10",
+      "relay": "192.168.50.2"
+    },
+    {
+      "id": "hr",
+      "prefix": "192.168.60.0/24",
+      "router": "Admin",
+      "interface": "eth2",
+      "gateway": "192.168.60.1",
+      "endpoint": "PC6",
+      "probe_ip": "192.168.60.10",
+      "relay": "192.168.60.2"
+    },
+    {
+      "id": "finance",
+      "prefix": "192.168.70.0/24",
+      "router": "Admin",
+      "interface": "eth3",
+      "gateway": "192.168.70.1",
+      "endpoint": "PC7",
+      "probe_ip": "192.168.70.10",
+      "relay": "192.168.70.2"
+    },
+    {
+      "id": "legal",
+      "prefix": "192.168.80.0/24",
+      "router": "Admin",
+      "interface": "eth4",
+      "gateway": "192.168.80.1",
+      "endpoint": "PC8",
+      "probe_ip": "192.168.80.10",
+      "relay": "192.168.80.2"
+    },
+    {
+      "id": "engineering",
+      "prefix": "192.168.90.0/24",
+      "router": "Tech",
+      "interface": "eth2",
+      "gateway": "192.168.90.1",
+      "endpoint": "PC9",
+      "probe_ip": "192.168.90.10",
+      "relay": "192.168.90.2"
+    },
+    {
+      "id": "data-center",
+      "prefix": "192.168.100.0/24",
+      "router": "Tech",
+      "interface": "eth3",
+      "gateway": "192.168.100.1",
+      "endpoint": "PC10",
+      "probe_ip": "192.168.100.10",
+      "relay": null
+    },
+    {
+      "id": "research-development",
+      "prefix": "192.168.110.0/24",
+      "router": "Tech",
+      "interface": "eth4",
+      "gateway": "192.168.110.1",
+      "endpoint": "PC11",
+      "probe_ip": "192.168.110.10",
+      "relay": "192.168.110.2"
+    }
+  ],
+  "routers": [
+    {
+      "name": "Campus1",
+      "router_id": "10.1.1.1"
+    },
+    {
+      "name": "Campus2",
+      "router_id": "10.2.2.2"
+    },
+    {
+      "name": "MainHQ",
+      "router_id": "10.5.5.5"
+    },
+    {
+      "name": "Admin",
+      "router_id": "10.3.3.3"
+    },
+    {
+      "name": "Tech",
+      "router_id": "10.4.4.4"
+    }
+  ],
+  "links": [
+    {
+      "a": {
+        "router": "Campus1",
+        "interface": "eth0",
+        "address": "10.0.1.1"
+      },
+      "b": {
+        "router": "MainHQ",
+        "interface": "eth0",
+        "address": "10.0.1.2"
+      },
+      "prefix": "10.0.1.0/30"
+    },
+    {
+      "a": {
+        "router": "Campus2",
+        "interface": "eth0",
+        "address": "10.0.1.5"
+      },
+      "b": {
+        "router": "MainHQ",
+        "interface": "eth1",
+        "address": "10.0.1.6"
+      },
+      "prefix": "10.0.1.4/30"
+    },
+    {
+      "a": {
+        "router": "Campus1",
+        "interface": "eth1",
+        "address": "10.0.2.1"
+      },
+      "b": {
+        "router": "Admin",
+        "interface": "eth0",
+        "address": "10.0.2.2"
+      },
+      "prefix": "10.0.2.0/30"
+    },
+    {
+      "a": {
+        "router": "Campus2",
+        "interface": "eth1",
+        "address": "10.0.2.5"
+      },
+      "b": {
+        "router": "Admin",
+        "interface": "eth1",
+        "address": "10.0.2.6"
+      },
+      "prefix": "10.0.2.4/30"
+    },
+    {
+      "a": {
+        "router": "Campus1",
+        "interface": "eth2",
+        "address": "10.0.3.1"
+      },
+      "b": {
+        "router": "Tech",
+        "interface": "eth0",
+        "address": "10.0.3.2"
+      },
+      "prefix": "10.0.3.0/30"
+    },
+    {
+      "a": {
+        "router": "Campus2",
+        "interface": "eth2",
+        "address": "10.0.3.5"
+      },
+      "b": {
+        "router": "Tech",
+        "interface": "eth1",
+        "address": "10.0.3.6"
+      },
+      "prefix": "10.0.3.4/30"
+    }
+  ],
+  "services": [
+    {
+      "id": "dns",
+      "sources": "all_departments",
+      "destination": "192.168.100.20",
+      "protocols": [
+        "udp",
+        "tcp"
+      ],
+      "port": 53
+    },
+    {
+      "id": "intranet",
+      "sources": "all_departments",
+      "destination": "192.168.100.22",
+      "protocols": [
+        "tcp"
+      ],
+      "port": 8080
+    },
+    {
+      "id": "ldaps",
+      "sources": [
+        "192.168.10.23"
+      ],
+      "destination": "192.168.100.21",
+      "protocols": [
+        "tcp"
+      ],
+      "port": 636,
+      "enforce_at_server": "SRV-LDAP-1"
+    },
+    {
+      "id": "dhcp-renew",
+      "sources": "all_departments",
+      "destination": "192.168.100.20",
+      "protocols": [
+        "udp"
+      ],
+      "source_port": 68,
+      "port": 67
+    },
+    {
+      "id": "dhcp-relay",
+      "sources": "relay_hosts",
+      "destination": "192.168.100.20",
+      "protocols": [
+        "udp"
+      ],
+      "source_port": 67,
+      "port": 67
+    }
+  ],
+  "router_exceptions": [
+    "ospf_from_exact_transit_peers",
+    "local_gateway_ipv4_echo",
+    "loopback"
+  ],
+  "relay_uplinks": {
+    "MainHQ": {
+      "zone": "security",
+      "mac": "02:42:c2:0c:e3:00"
+    },
+    "Admin": {
+      "zone": "hr",
+      "mac": "02:42:ec:70:29:00"
+    },
+    "Tech": {
+      "zone": "engineering",
+      "mac": "02:42:3f:7f:82:00"
+    }
+  }
+}
