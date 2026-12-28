@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -19,7 +20,9 @@ INFRA = ROOT.parent
 sys.path.insert(0, str(INFRA / "ag-evidence"))
 sys.path.insert(0, str(INFRA / "ag-security-policy"))
 
-import collect as ev_collect  # noqa: E402
+_ev_spec = importlib.util.spec_from_file_location("ag_evidence_collect", INFRA / "ag-evidence" / "collect.py")
+ev_collect = importlib.util.module_from_spec(_ev_spec)
+_ev_spec.loader.exec_module(ev_collect)  # type: ignore[union-attr]
 from correlate import correlate  # noqa: E402
 import events as pol_events  # noqa: E402
 from lab import NAMES as POLICY_DEVICES  # noqa: E402

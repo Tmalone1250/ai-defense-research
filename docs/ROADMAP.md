@@ -10,7 +10,7 @@ Source: [LAB-001 Packet Tracer v0.3.0 checkpoint](https://github.com/Tmalone1250
 - v0.5.0 research candidate completed Phase 5F validation. In the 36-node campus, TLS-protected OpenLDAP, a restricted POSIX lookup account, routed Linux PAM enrollment, and read-only evidence correlation passed live checks. Static endpoint and employee session evidence were correlated live. DHCP authentication joins, lease reuse and conflicts were tested with sanitized fixtures. The release awaits publication approval. [Release readiness and limitations](releases/v0.5.0.md)
 - v0.6.0 verified default-deny interdepartmental routing, explicit service access, routed IPv6 denial, consistent policy after single-core reconvergence and deterministic replay of rate-limited events. [Release acceptance](releases/v0.6.0.md)
 - v0.7.0 centralizes policy, routing, DHCP, DNS and identity telemetry on `SRV-TELEMETRY-1` (`192.168.100.23`, `telemetry.ag.test`) with bounded SQLite persistence, deterministic deduplication, and role-separated Bearer authentication. [Release notes](releases/v0.7.0.md)
-- Proposed v0.8.0 adds read-only n8n agent integration gated by isolation and fixture evaluation.
+- v0.8.0 implements controlled detection scenarios (`SCN-001`–`SCN-008`), deterministic detection rules, ground-truth evaluation, and sanitized `ag.investigation-record/1` outputs; live n8n/Gemini agent integration remains gated for the next phase. [Release notes](releases/v0.8.0.md)
 - Establish read-only telemetry gateway with fixture inputs first. Use synthetic or sanitized data for cloud API calls.
 - Keep the Pi orchestration host outside the simulated exercise network; no routes or tool access to personal, employer or public networks.
 

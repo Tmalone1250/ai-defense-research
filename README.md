@@ -2,6 +2,15 @@
 
 Independent research into resource-efficient, evidence-grounded and policy-bounded AI agents for network operations and security. All work is restricted to fictional, owned or explicitly authorized isolated laboratory environments.
 
+## v0.8.0 controlled detection scenarios — 2026-12-28
+
+`ag-scenarios` adds a reproducible scenario runner, seven deterministic
+detection rules, ground-truth evaluation (`TP=8, FP=0, TN=48, FN=0`
+across 8 live/fixture scenarios), and sanitized `ag.investigation-record/1`
+outputs for future n8n/Gemini triage.
+
+- [v0.8.0 release notes](docs/releases/v0.8.0.md) · [Research field note](docs/research/v0.8.0-field-note.md) · [Scenarios runbook](infrastructure/ag-scenarios/README.md)
+
 ## v0.7.0 centralized security telemetry — 2026-12-28
 
 `SRV-TELEMETRY-1` (`192.168.100.23`, `telemetry.ag.test`) centralizes
