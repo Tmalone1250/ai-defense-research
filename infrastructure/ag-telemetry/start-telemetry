@@ -1,0 +1,44 @@
+#!/bin/bash
+set -euo pipefail
+
+umask 077
+
+if [ -w /proc/sys/net/ipv4/ip_forward ] && [ "$(cat /proc/sys/net/ipv4/ip_forward)" != "0" ]; then
+    echo 0 > /proc/sys/net/ipv4/ip_forward
+fi
+
+for attempt in $(seq 1 30); do
+    if ip link show eth0 >/dev/null 2>&1; then
+        break
+    fi
+    sleep 1
+done
+
+ip link set eth0 up
+ip address replace 192.168.100.23/24 dev eth0
+ip route replace default via 192.168.100.1 dev eth0
+
+cat <<'EOF' > /etc/resolv.conf
+nameserver 192.168.100.20
+search ag.test
+EOF
+
+STATE_DIR="/var/lib/ag-telemetry"
+mkdir -p "$STATE_DIR"
+chmod 0700 "$STATE_DIR"
+
+if [ ! -s "$STATE_DIR/ingest.token" ]; then
+    python3 -c 'import secrets; print(secrets.token_hex(32))' > "$STATE_DIR/ingest.token"
+    chmod 0600 "$STATE_DIR/ingest.token"
+fi
+
+if [ ! -s "$STATE_DIR/read.token" ]; then
+    python3 -c 'import secrets; print(secrets.token_hex(32))' > "$STATE_DIR/read.token"
+    chmod 0600 "$STATE_DIR/read.token"
+fi
+
+export AG_TELEMETRY_HOST="0.0.0.0"
+export AG_TELEMETRY_PORT="8400"
+export AG_TELEMETRY_DB="$STATE_DIR/telemetry.db"
+
+exec python3 -B /opt/ag-telemetry/server.py

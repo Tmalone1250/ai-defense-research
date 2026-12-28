@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ag:telemetry-envelope:1",
+  "title": "Alchemy Guild Centralized Security Telemetry Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "dedupe_key",
+    "source_timestamp",
+    "timestamp_source",
+    "ingested_at",
+    "category",
+    "event_type",
+    "epistemic_class",
+    "source",
+    "provenance",
+    "data",
+    "evidence_refs"
+  ],
+  "properties": {
+    "schema_version": { "const": "ag.telemetry-envelope/1" },
+    "event_id": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+    "dedupe_key": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "source_timestamp": { "type": "string", "format": "date-time" },
+    "timestamp_source": { "enum": ["kernel", "source_log", "collector", "snapshot"] },
+    "ingested_at": { "type": ["string", "null"], "format": "date-time" },
+    "category": { "enum": ["policy", "identity", "network", "routing", "collector"] },
+    "event_type": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "epistemic_class": {
+      "enum": ["observation", "confirmed_identity", "inferred_association", "system_status"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "device", "instance_id", "source_schema"],
+      "properties": {
+        "system": { "type": "string", "minLength": 1 },
+        "device": { "type": "string", "minLength": 1 },
+        "instance_id": { "type": ["string", "null"] },
+        "source_schema": { "type": ["string", "null"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["collector", "confidence", "notes"],
+      "properties": {
+        "collector": { "type": "string", "minLength": 1 },
+        "confidence": { "enum": ["direct", "corroborated", "inferred", "ambiguous", "status"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "data": { "type": "object" },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    }
+  }
+}
